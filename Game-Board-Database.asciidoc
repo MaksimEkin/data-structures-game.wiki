@@ -3,8 +3,8 @@ Game Board Database documentation.
 
 **Database Functions**
 1. Game Board:
-> * create_game(board:dict)
-> > Returns game_id : str
+* +create_game(board:dict)+
+ Returns game_id : str
 
 > * update_game(game_id : str, board:dict) → (game_id:string, new_stuff:list, fields:list)
 > > Returns success: Boolean
