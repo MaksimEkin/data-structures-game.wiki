@@ -6,6 +6,9 @@ Game Board API allows creation and interaction with boards for The Data Structur
 
 Use **Base Link** for the api calls. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
 
+- Earn Points: ```Delete a node```
+- End Game: ```If board['graph']['gold_node'] == board['graph']['root_node']```
+
 ## API Overview
 List the available API calls.
 ```
@@ -144,8 +147,8 @@ Vary: Accept
 https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
 
-## Blance the Tree
-If the board is currently using the AVL tree as the data structure, and the tree is not balanced this api call can be used to balance it. 
+## Balance the Tree
+If the board is currently using the AVL tree as the data structure, and the tree is not balanced this API call can be used to balance it. This call accepts a ```POST``` request for ```adjacency_list``` of balance attempt. If the balance attempt is not correct points are deducted from the player. Resulting game board will increment ```turn``` to the next player.  
 
 ```
 POST /game_board/api/rebalance/<str:game_id>
