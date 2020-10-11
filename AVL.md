@@ -25,16 +25,6 @@ This function, given a tree state, will rebuild the tree and balance it if it is
 ### What is "state"?
 The state of the tree includes all the information that can both reconstruct the tree as well as determine the state of the game. As returned from each of the functions listed above, this is a python dictionary with the following keys:
 
-```
-state['adjacency_list'] -- Tree in adjacency list format. As this is a binary tree, each node will be 
-                           connected to either 0, 1, or 2 other nodes. It is important to note that
-                           the node ids are used in the adjacency list and NOT the point values
-state['node_points']    -- A map of id to point value
-state['gold_node']      -- ID of the golden node
-state['root_node']      -- ID of the root node
-state['balanced']       -- Boolean that states whether tree is balanced
-state['uid']            -- Seed for creating new IDs. Should be returned untouched
-```
 | Name           | Type                | Description                                                                                                                                                                                                              |
 |----------------|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | adjacency_list | dictionary of lists | Tree in adjacency list format. As this is a binary tree, each node will be connected to either 0, 1, or 2 other nodes. It is important to note that the node ids are used in the adjacency list and NOT the point values |
