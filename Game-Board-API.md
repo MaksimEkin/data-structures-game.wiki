@@ -6,7 +6,7 @@ Game Board API allows creation and interaction with boards for The Data Structur
 Use **Base Link** for the api calls. For example, append ```https://data-structures-game.herokuapp.com``` with  ```/game_board/api```. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
 
 
-**API Call Limits:**
+**API Call Limits: (To be implemented)**
 | Type         | Rate Limit       | Start Game       |
 |--------------|------------------|------------------|
 | User         | 100 per minute   | 4 per minute     |
