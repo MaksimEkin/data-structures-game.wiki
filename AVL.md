@@ -49,7 +49,7 @@ R----35
           R----94
 ```
 Now, the same tree with node ID numbers instead of point values ...
-```
+``` python
 R----4
      L----1
      |    L----2
@@ -69,7 +69,7 @@ adjacency_list  {'node4': ['node1', 'node0'],
                  'node3': []}
 ```
 And the corresponding node points:
-```
+``` python
 node_points {'node2': 3, 'node6': 28, 'node5': 31, 'node1': 14, 'node3': 94, 'node0': 81, 'node4': 35}
 ```
 
