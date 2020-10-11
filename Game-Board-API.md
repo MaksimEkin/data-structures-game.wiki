@@ -3,7 +3,7 @@ Game Board API allows creation and interaction with boards for The Data Structur
 - Base Link: https://data-structures-game.herokuapp.com
 - Game Board API Link: https://data-structures-game.herokuapp.com/game_board/api
 
-Use **Base Link** for the api calls. For example, append ```https://data-structures-game.herokuapp.com/``` with  ```/game_board/api```. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
+Use **Base Link** for the api calls. For example, append ```https://data-structures-game.herokuapp.com``` with  ```/game_board/api```. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
 
 - See [game config](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50) for the actions (cards) that give points.  
 - Game ends when ```If board['graph']['gold_node'] == board['graph']['root_node']```, i.e. when the golden node is at the root (for tree). For other data structures it will be different. **Board is deleted when the game ends.**
@@ -199,7 +199,7 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 | ```game_id``` | string | ID of the game board.                    
 
 #### Response
-Returns a game board. See **Response** for **Start Game**. The returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
+Returns a game board. See **Response** for **Start Game**. The returned board will have a new card for the player who played a card. The game board will have the updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
 
 #### Example Call
 Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by ```turn``` field.
