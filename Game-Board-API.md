@@ -1,5 +1,5 @@
 # Game Board API Usage
-Game Board API allow creation and interaction with boards for The Data Structures Game.
+Game Board API allows creation and interaction with boards for The Data Structures Game.
 
 - Base Link: https://data-structures-game.herokuapp.com
 - Game Board API Link: https://data-structures-game.herokuapp.com/game_board/api
@@ -7,7 +7,7 @@ Game Board API allow creation and interaction with boards for The Data Structure
 Use **Base Link** for the api calls. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
 
 ## API Overview
-List the available api calls.
+List the available API calls.
 ```
 GET /game_board/api
 ```
@@ -44,7 +44,7 @@ GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_struc
 
 
 #### Response
-Returns string ```game_id```, ID of the game that is a unique idenifier. It will only be present if the game is active.
+Returns string ```game_id```, ID of the game that is a unique identifier. It will only be present if the game is active.
 ```
 HTTP 200 OK
 Allow: OPTIONS, GET
@@ -191,14 +191,14 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 
 |      Name     |  Type  |                                                                                      Description                                                                                      |
 |:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-|   ```card```  | string | Card (action) that is being played. Player who is playing now (```turn```) must have this card that is being played. In addition, if the data structure is AVL it has to be balanced. |
+|   ```card```  | string | Card (action) that is being played. The player who is playing now (```turn```) must have this card that is being played. In addition, if the data structure is AVL it has to be balanced. |
 | ```game_id``` | string | ID of the game board.                    
 
 #### Response
-Returns a game board. See **Response** for **Start Game**. Returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. 
+Returns a game board. See **Response** for **Start Game**. The returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. 
 
 #### Example Call
-Note that ```%20``` added for URL encoding of space character. 
+Note that ```%20``` added for URL encoding of the space character. 
 ```
 https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
