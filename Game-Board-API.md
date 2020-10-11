@@ -60,14 +60,14 @@ Vary: Accept
 ```
 
 #### Example Call
-```url
+```
 https://data-structures-game.herokuapp.com/game_board/api/start_game/Easy/Maksim,Nick/AVL
 ```
 
 ## View the Game Board
 Get the state of the game.
 
-```
+```python
 GET /game_board/api/board/<str:game_id>
 ```
 
@@ -150,7 +150,7 @@ https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11
 ## Balance the Tree
 If the board is currently using the AVL tree as the data structure, and the tree is not balanced this API call can be used to balance it. This call accepts a ```POST``` request for ```adjacency_list``` of balance attempt. If the balance attempt is not correct points are deducted from the player. The resulting game board will increment ```turn``` to the next player.  
 
-```
+```python
 POST /game_board/api/rebalance/<str:game_id>
 ```
 
@@ -167,7 +167,7 @@ Returns a game board. See **Response** for **Start Game**. The returned JSON boa
 POST the resulting adjacency list of the player's attempted balance tree.
 
 - **Example Post Data:** 
-```
+```python
 {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
 ```
 
@@ -187,7 +187,7 @@ game_board = requests.post(url, data=json.dumps(balance_attempt), headers=header
 ## Play a Card
 Perform an action on the current data structure. Action is performed by the player whose turn is to play defined by ```turn``` field in the game board JSON.
 
-```
+```python
 GET /game_board/api/action/<str:card>/<str:game_id>
 ```
 
