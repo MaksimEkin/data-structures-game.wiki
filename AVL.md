@@ -59,7 +59,7 @@ R----4
           R----3
 ```
 The adjacency_list for the tree is:
-```
+```json
 adjacency_list, {'node4': ['node1', 'node0'], 
                  'node1': ['node2', 'node5'], 
                  'node2': [], 
