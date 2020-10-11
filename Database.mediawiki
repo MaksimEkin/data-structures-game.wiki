@@ -118,23 +118,38 @@ Where ''ranking_list'' is of the form:
 ===== 3.1 Create A User =====  
 *create_user(''user'':dict)
 **Returns ''id'' : str
+where ''id'' is of the form:
+```python
+"id2"
+```
 
+and ''user'' is of the form:
+```python
+""
+```
 ===== 3.2 Update A User =====  
 *update_user(''user_id'' : str, user:dict) 
 **Returns ''success'': Boolean
-
+Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]].
 ===== 3.3 Read A User's Information=====  
 *read_user_all(''user_id'': str)
 **Returns ''user_info'': User_Document
+Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]],
 
+and ''user_info'' is of the same form as ''user'' in [[Database#32_Create_A_User |3.1 Create A User]].
 ===== 3.4 Read A User's Name =====  
 *read_user_name(''user_id'':str)
 **Returns ''user_name'': str
+Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]],
 
+and ''user_name'' is of the form:
+```python
+""
+```
 ===== 3.5 Delete A User =====  
 *remove_user(''user_id'': str)
 **Returns ''success'': Boolean
-
+Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]].
 ----
 
 === ''' Authentication '''=== 
