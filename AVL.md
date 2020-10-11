@@ -2,6 +2,7 @@ The Game Board API works hand in hand with data structures in the backend. The f
 
 ## AVL Overview
 
-The implementation of the AVL feature-set for the Data Structures Game is split between two classes in the backend -- the AVL class and a Handler class. The AVL class simply contains the structure expected from an AVL tree. Inserting, deleting, and rebalancing nodes is all done by AVL. The Handler class takes care of higher level house keeping tasks like tree generation (both from scratch and from deserializing an adjacency list. The Game Board API communicates with the data structure using the following functions. 
+The implementation of the AVL feature-set for the Data Structures Game is split between two classes in the backend -- the AVL class and a Handler class. The AVL class simply contains the structure expected from an AVL tree. Inserting, deleting, and rebalancing nodes is all done by AVL. The Handler class takes care of higher level house keeping tasks like tree generation (both from scratch and from deserializing an adjacency list). The Game Board API communicates with the data structure using the following functions. 
 
-## 
+### Create a new AVL tree
+```avlNew(height, point_cap, debug=False)```
