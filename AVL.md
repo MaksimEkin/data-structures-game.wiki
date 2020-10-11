@@ -14,13 +14,13 @@ This function will return the state of a randomly generated AVL tree. It require
 ```python
 avlAction(command, state, debug=False):
 ```
-This function allows an action to be taken on the tree. The command argument is the desired action while the graph argument is a previously generated tree state. Please see the [AVL cards](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/config.py) for currently supported actions.
+This function allows an action to be taken on the tree. The command argument is the desired action while the state argument is a previously generated tree state. Please see the [AVL cards](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/config.py) for currently supported actions.
 
 #### Rebalance the AVL tree
 ```python
 avlRebalance(state, debug=False)
 ```
-Given a tree state, the tree will be rebuilt and balanced if unbalanced. The balanced tree state is returned
+This function, given a tree state, will rebuild the tree and balance it if it is unbalanced. The balanced tree state is returned.
 
 ### What is "state"?
 The state of the tree includes all the information that can both reconstruct the tree as well as determine the state of the game. As returned from each of the functions listed above, this is a python dictionary with the following keys:
