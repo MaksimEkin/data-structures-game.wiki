@@ -2,6 +2,14 @@
 
 The Data Structures Game is a competitive online game. The goal of this game is to help reinforce data structures concepts to students. Players will be able to take turns and test their data structures prowess as they try to free the golden node. Correctly maneuvering your way through the AVL tree will reward you with points. Test yourself against your friends, both in the lobby and on the leaderboards!
 
+
+## General
+- [Python version](https://github.com/MaksimEkin/data-structures-game/blob/develop/runtime.txt)
+- [Heroku resources](https://github.com/MaksimEkin/data-structures-game/blob/develop/Procfile)
+- [Python dependencies](https://github.com/MaksimEkin/data-structures-game/blob/develop/requirements.txt)
+- [React dependencies](https://github.com/MaksimEkin/data-structures-game/blob/develop/package.json)
+
+
 ## Game Board
 In The Data Structures Game a **game board** defines the state of a game. The game also provides a public [API](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API) for generating and manipulating game board instances.
 
