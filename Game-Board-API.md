@@ -7,7 +7,7 @@ Use **Base Link** for the api calls. For example, append ```https://data-structu
 
 **Info:**
 - See [game config](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50) for the actions (cards) that give points.  
-- Game ends when ```If board['graph']['gold_node'] == board['graph']['root_node']```, i.e. when the golden node is at the root (for tree). For other data structures it will be different. **Board is deleted when the game ends** but the final sate of the game board is returned before its gets deleted. 
+- Game ends when ```board['graph']['gold_node'] == board['graph']['root_node']```, i.e. when the golden node is at the root (for tree). For other data structures it will be different (if the board is the variable obtained from the API call for the game board state). **Board is deleted when the game ends** but the final sate of the game board is returned before its gets deleted. 
 
 ## API Overview
 List the available API calls.
