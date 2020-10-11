@@ -1,5 +1,6 @@
 == Game Board Database documentation == 
 The database is MongoDB, which is implemented in the cloud of an AWS server in Virginia.
+To access the admin page, Pandamic uses MongoDB's Atlas interface. 
 
 === ''' Database Functions '''=== 
 ----
@@ -35,3 +36,6 @@ The database is MongoDB, which is implemented in the cloud of an AWS server in V
 
 *remove_user(user_id: str)
 **Returns success: Boolean
+
+=== ''' Authentication '''=== 
+The Authentication is stored in the ENV variables of Heroku, and should only be accessible to the Pandamic API after a user authenticates to get access to the API, either as a guest or by logging in.
