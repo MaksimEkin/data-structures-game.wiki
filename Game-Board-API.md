@@ -33,7 +33,7 @@ Vary: Accept
 ## Start a Game
 Create a new data structure game.
 
-```
+```python
 GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_structures>
 ```
 
