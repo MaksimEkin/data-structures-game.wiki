@@ -4,13 +4,23 @@ The Game Board API works hand in hand with data structures in the backend. The f
 
 The implementation of the AVL feature-set for the Data Structures Game is split between two classes in the backend -- the AVL class and a Handler class. The AVL class simply contains the structure expected from an AVL tree. Inserting, deleting, and rebalancing nodes is all done by AVL. The Handler class takes care of higher level house keeping tasks like tree generation (both from scratch and from deserializing an adjacency list). The Game Board API communicates with the data structure using the following functions. 
 
-### Create a new AVL tree
+#### Create a new AVL tree
 ```python
-def avlNew(height, point_cap, debug=False):
-	""" create new avl tree of height with max point value of point_cap """
+avlNew(height, point_cap, debug=False):
 ```
-This function will return the state of a randomly generated AVL tree. 
+This function will return the state of a randomly generated AVL tree. It requires two arguments to be passed: height & point_cap. Height will be the maximum height of the tree while point_cap will be the maximum point value of any node in that tree.
 
+#### Take action on the AVL tree
+```python
+avlAction(command, state, debug=False):
+```
+This function allows an action to be taken on the tree. The command argument is the desired action while the graph argument is a previously generated tree state. Please see the [AVL cards](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/config.py) for currently supported actions.
+
+#### Rebalance the AVL tree
+```python
+avlRebalance(state, debug=False)
+```
+Given a tree state, the tree will be rebuilt and balanced if unbalanced. The balanced tree state is returned
 
 ### What is "state"?
 The state of the tree includes all the information that can both reconstruct the tree as well as determine the state of the game. As returned from each of the functions listed above, this is a python dictionary with the following keys:
@@ -28,7 +38,7 @@ state['uid']            -- Seed for creating new IDs. Should be returned untouch
 
 #### An example of using the adjacency_list and node_points
 
-For example, take the following tree in value form...
+Take the following tree in value form...
 ```
 R----35
      L----14
@@ -62,3 +72,5 @@ And the corresponding node points:
 ```
 node_points {'node2': 3, 'node6': 28, 'node5': 31, 'node1': 14, 'node3': 94, 'node0': 81, 'node4': 35}
 ```
+
+A tree broken down into an adjacency_list and node_points can be easily recreated. First, start with the adjacency list. Due to the preorder traversal of the serialization, the first node in the adjacency_list will be the root of the tree. It's left and right children are given in the corresponding list. If two children are given, the first child will ALWAYS be the left child and the second one will ALWAYS be the right child. The adjacency_list can be unwound in a preorder traversal. A special case can arise when a parent node only has one child. It is not immediately obvious whether this is a right or left child. In this case, a search of node_points can be done to establish the relationship. For example, node5 has a child node6. Looking at node_points, node5 has a value of 31 and node6 has a value of 28. Thus it can be reasoned that node6 is the left child of node5.
