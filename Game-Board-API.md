@@ -5,8 +5,8 @@ Game Board API allows creation and interaction with boards for The Data Structur
 
 Use **Base Link** for the api calls. For example, append ```https://data-structures-game.herokuapp.com/``` with  ```/game_board/api```. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
 
-- Earn Points: See [game config](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50) for the actions (cards) that give points.  
-- End Game: ```If board['graph']['gold_node'] == board['graph']['root_node']```. **Board is deleted when the game ends.**
+- See [game config](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50) for the actions (cards) that give points.  
+- Game ends when ```If board['graph']['gold_node'] == board['graph']['root_node']```, i.e. when the golden node is at the root (for tree). For other data structures it will be different. **Board is deleted when the game ends.**
 
 ## API Overview
 List the available API calls.
