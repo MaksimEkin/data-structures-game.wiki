@@ -48,7 +48,7 @@ GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_struc
 
 #### Response
 Returns string ```game_id```, ID of the game that is a unique identifier. 
-```
+```html
 HTTP 200 OK
 Allow: OPTIONS, GET
 Content-Type: application/json
@@ -60,7 +60,7 @@ Vary: Accept
 ```
 
 #### Example Call
-```
+```bash
 https://data-structures-game.herokuapp.com/game_board/api/start_game/Easy/Maksim,Nick/AVL
 ```
 
