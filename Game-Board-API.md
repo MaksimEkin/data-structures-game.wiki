@@ -1,4 +1,4 @@
-Game Board API allows creation and interaction with boards for The Data Structures Game.
+Game Board API allows creation and interaction with boards for The Data Structures Game. See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/game_board/api).
 
 - Base Link: https://data-structures-game.herokuapp.com
 - Game Board API Link: https://data-structures-game.herokuapp.com/game_board/api
