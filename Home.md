@@ -13,3 +13,4 @@ The Data Structures Game is a competitive online game. The goal of this game is 
 - [Possible card points given the game difficulty](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L20)
 - [Height of the tree given the game difficulty](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L30)
 - [Amount of points lost for invalid action given the game difficulty](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L40)
+- [Actions (cards) types that gains point to the player](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50)
