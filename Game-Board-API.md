@@ -199,7 +199,7 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 | ```game_id``` | string | ID of the game board.                    
 
 #### Response
-Returns a game board. See **Response** for **Start Game**. The returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. 
+Returns a game board. See **Response** for **Start Game**. The returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
 
 #### Example Call
 Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by ```turn``` field.
