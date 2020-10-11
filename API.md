@@ -1,1 +1,204 @@
-API Usage
+# Game Board API Usage
+Game Board API allow creation and interaction with boards for The Data Structures Game.
+
+- Base Link: https://data-structures-game.herokuapp.com
+- Game Board API Link: https://data-structures-game.herokuapp.com/game_board/api
+
+Use **Base Link** for the api calls. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
+
+## API Overview
+List the available api calls.
+```
+GET /game_board/api
+```
+
+#### Response
+```
+HTTP 200 OK
+Allow: OPTIONS, GET
+Content-Type: application/json
+Vary: Accept
+
+{
+    "Start Game": "/start_game/<str:difficulty>/<str:player_ids>/<str:data_structures>",
+    "Game Board": "/board/<str:id>",
+    "Re-balance Tree": "/rebalance/<str:game_id>",
+    "Action": "/action/<str:card>/<str:game_id>"
+}
+```
+
+## Start a Game
+Create a new data structure game.
+
+```
+GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_structures>
+```
+
+#### Parameters
+
+|          Name         	|  Type  	|                                                Description                                               	|
+|:---------------------:	|:------:	|:--------------------------------------------------------------------------------------------------------:	|
+| ```difficulty```      	| string 	| Difficulty level of the game. Options are Easy, Medium, or Hard.                                         	|
+| ```player_ids```      	| string 	| Player IDs that will be playing the game. Use comma (,) to separate each player if more than one player. 	|
+| ```data_structures``` 	| string 	| What data structure should the game use. Use comma (,) to separate each data structure if more than one. 	|
+
+
+#### Response
+Returns string ```game_id```, ID of the game that is a unique idenifier. It will only be present if the game is active.
+```
+HTTP 200 OK
+Allow: OPTIONS, GET
+Content-Type: application/json
+Vary: Accept
+
+{
+    "game_id": <str:game_id>
+}
+```
+
+#### Example Call
+```
+https://data-structures-game.herokuapp.com/game_board/api/start_game/Easy/Maksim,Nick/AVL
+```
+
+## View the Game Board
+Get the state of the game.
+
+```
+GET /game_board/api/board/<str:game_id>
+```
+
+#### Parameters
+|      Name     	|  Type  	|      Description      	|
+|:-------------:	|:------:	|:---------------------:	|
+| ```game_id``` 	| string 	| ID of the game board. 	|
+
+#### Response
+Returns a JSON game board.
+
+```json
+HTTP 200 OK
+Allow: OPTIONS, GET
+Content-Type: application/json
+Vary: Accept
+
+{
+    "game_id": "f3ec8628-0b6e-11eb-a40f-fa794f32c380",
+    "graph": {
+        "adjacency_list": {
+            "node2": [
+                "node1",
+                "node0"
+            ],
+            "node1": [
+                "node4"
+            ],
+            "node4": [],
+            "node0": []
+        },
+        "node_points": {
+            "node4": 17,
+            "node1": 3,
+            "node0": 23,
+            "node2": 21
+        },
+        "gold_node": "node0",
+        "root_node": "node2",
+        "balanced": true
+    },
+    "player_ids": [
+        "Maksim",
+        "Nick"
+    ],
+    "player_names": [
+        ""
+    ],
+    "player_points": {
+        "Maksim": 0,
+        "Nick": 0
+    },
+    "turn": "Nick",
+    "cards": {
+        "Maksim": [
+            "Insert 18",
+            "Insert 23",
+            "Insert 17"
+        ],
+        "Nick": [
+            "Insert 1",
+            "Delete node4",
+            "Insert 7"
+        ]
+    },
+    "difficulty": "Easy",
+    "num_players": 2,
+    "online": false,
+    "curr_data_structure": "AVL",
+    "time_created": "11/10/2020 03:07:53",
+    "end_game": false
+}
+```
+
+#### Example Call
+```
+https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11eb-a40f-fa794f32c380
+```
+
+## Blance the Tree
+If the board is currently using the AVL tree as the data structure, and the tree is not balanced this api call can be used to balance it. 
+
+```
+POST /game_board/api/rebalance/<str:game_id>
+```
+
+#### Parameters
+|      Name     	|  Type  	|      Description      	|
+|:-------------:	|:------:	|:---------------------:	|
+| ```game_id``` 	| string 	| ID of the game board. 	|
+
+
+#### Response
+Returns a game board. See **Response** for **Start Game**. Returned JSON board will have the balanced tree. Points are deducted from the player if the player whose turn is defined by ```turn``` field in game board JSON balances the tree incorrectly. 
+
+#### POST
+POST the resulting adjacency list of the attempted balance.
+**Example Post Data:** 
+```
+{'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
+```
+
+**Example Python Code:**
+```python
+import requests
+import json
+
+url = 'https://data-structures-game.herokuapp.com/game_board/api/rebalance/f3ec8628-0b6e-11eb-a40f-fa794f32c380'
+player_attempt = {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
+
+headers = {'content-type': 'application/json'}
+r=requests.post(url, data=json.dumps(player_attempt), headers=headers)
+```
+
+## Play a Card
+Perform an action on the current data structure. Action is performed by the player whose turn is to play defined by ```turn``` field in the game board JSON.
+
+```
+GET /game_board/api/action/<str:card>/<str:game_id>
+```
+
+#### Parameters
+
+
+|      Name     |  Type  |                                                                                      Description                                                                                      |
+|:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|   ```card```  | string | Card (action) that is being played. Player who is playing now (```turn```) must have this card that is being played. In addition, if the data structure is AVL it has to be balanced. |
+| ```game_id``` | string | ID of the game board.                    
+
+#### Response
+Returns a game board. See **Response** for **Start Game**. Returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. 
+
+#### Example Call
+Note that ```%20``` added for URL encoding of space character. 
+```
+https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
+```
