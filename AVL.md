@@ -6,5 +6,6 @@ The implementation of the AVL feature-set for the Data Structures Game is split 
 
 ### Create a new AVL tree
 ```python
-avlNew(height, point_cap, debug=False)
+def avlNew(height, point_cap, debug=False):
+	""" create new avl tree of height with max point value of point_cap """
 ```
