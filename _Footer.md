@@ -1,4 +1,4 @@
-[See code](https://github.com/MaksimEkin/data-structures-game/tree/develop/)
+
 
 **Database Functions**
 1. Game Board:
