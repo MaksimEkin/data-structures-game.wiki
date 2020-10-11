@@ -13,7 +13,16 @@ This function will return the state of a randomly generated AVL tree.
 
 
 ### What is "state"?
-The state of the tree includes all the information that can both reconstruct the tree as well as 
+The state of the tree includes all the information that can both reconstruct the tree as well as determine the state of the game. As returned from each of the functions listed above, this is a python dictionary with the following keys:
+
+```
+state['adjacency_list'] -- Tree in adjacency list format. As this is a binary tree, each node will be connected to either 0, 1, or 2 other nodes
+state['node_points'] = self.tree.getKeys(self.root)
+state['gold_node'] = 'node' + str(self.golden_id)
+state['root_node'] = 'node' + str(self.root.nid)
+state['balanced'] = self.balanced
+state['uid'] = self.uid
+```
 
 #### An example of using the adjacency_list and node_points
 
