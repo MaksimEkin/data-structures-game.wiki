@@ -16,7 +16,7 @@ GET /game_board/api
 ```
 
 #### Response
-```
+```html
 HTTP 200 OK
 Allow: OPTIONS, GET
 Content-Type: application/json
