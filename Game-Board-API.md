@@ -60,7 +60,7 @@ Vary: Accept
 ```
 
 #### Example Call
-```bash
+```url
 https://data-structures-game.herokuapp.com/game_board/api/start_game/Easy/Maksim,Nick/AVL
 ```
 
