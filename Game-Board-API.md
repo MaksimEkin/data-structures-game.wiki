@@ -46,7 +46,7 @@ GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_struc
 
 
 #### Response
-Returns string ```game_id```, ID of the game that is a unique identifier. It will only be present if the game is active.
+Returns string ```game_id```, ID of the game that is a unique identifier. 
 ```
 HTTP 200 OK
 Allow: OPTIONS, GET
@@ -76,7 +76,7 @@ GET /game_board/api/board/<str:game_id>
 | ```game_id``` 	| string 	| ID of the game board. 	|
 
 #### Response
-Returns a JSON game board.
+Returns a JSON game board. It will only be present if the game is active.
 
 ```json
 HTTP 200 OK
