@@ -69,7 +69,7 @@ adjacency_list  {'node4': ['node1', 'node0'],
                  'node3': []}
 ```
 And the corresponding node points:
-``` json
+``` python
 node_points {'node2': 3, 'node6': 28, 'node5': 31, 'node1': 14, 'node3': 94, 'node0': 81, 'node4': 35}
 ```
 
