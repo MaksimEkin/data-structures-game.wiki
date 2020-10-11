@@ -37,5 +37,7 @@ To access the admin page, Pandamic uses MongoDB's Atlas interface.
 *remove_user(user_id: str)
 **Returns success: Boolean
 
+----
+
 === ''' Authentication '''=== 
 The Authentication is stored in the ENV variables of Heroku, and should only be accessible to the Pandamic API after a user authenticates to get access to the API, either as a guest or by logging in.
