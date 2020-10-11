@@ -1,0 +1,37 @@
+== Game Board Database documentation == 
+The database is MongoDB, which is implemented in the cloud of an AWS server in Virginia.
+
+=== ''' Database Functions '''=== 
+----
+==== 1. Game Board: ==== 
+*create_game(board:dict)  
+** Returns:  game_id : str
+
+* update_game(game_id : str, board:dict)
+** Returns success: Boolean
+
+* read_game(game_id: str)
+** Returns game_info: Active_game_Document
+
+* remove_game(game_id: str)
+** Returns success: Boolean
+----
+==== 2. Home Page: ==== 
+*get_rankings()
+**Returns ranking_list: Homepage_Document
+----
+==== 3. User Profile ==== 
+*create_user(user:dict)
+**Returns id : str
+
+*update_user(user_id : str, user:dict) 
+**Returns success: Boolean
+
+*read_user_all(user_id: str)
+**Returns user_info: User_Document
+
+*read_user_name(user_id:str)
+**Returns user_name: str
+
+*remove_user(user_id: str)
+**Returns success: Boolean
