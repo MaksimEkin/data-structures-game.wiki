@@ -6,7 +6,7 @@ To access the admin page, Pandamic uses MongoDB's Atlas interface.
 ----
 ==== 1. Game Board ==== 
 
-* create_game(board:dict) 
+=====  create_game(board:dict) =====  
 ** Returns:  game_id : str
 Where board is of the form:
 ```python
