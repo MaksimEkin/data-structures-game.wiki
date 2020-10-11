@@ -158,10 +158,11 @@ POST /game_board/api/rebalance/<str:game_id>
 
 
 #### Response
-Returns a game board. See **Response** for **Start Game**. Returned JSON board will have the balanced tree. Points are deducted from the player if the player whose turn is defined by ```turn``` field in game board JSON balances the tree incorrectly. 
+Returns a game board. See **Response** for **Start Game**. The returned JSON board will have a balanced tree. Points are deducted from the player if the player whose turn is defined by the ```turn``` field in-game board JSON balances the tree incorrectly. 
 
-#### POST
-POST the resulting adjacency list of the attempted balance.
+#### POST Adjacency List
+POST the resulting adjacency list of the player's attempted balance tree.
+
 **Example Post Data:** 
 ```
 {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
