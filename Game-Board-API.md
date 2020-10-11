@@ -7,7 +7,7 @@ Game Board API allows creation and interaction with boards for The Data Structur
 Use **Base Link** for the api calls. Parameters are enclosed with ```<type:name>``` in this documentation. For example player_ids parameter is represented as ```<str:player_ids>```. 
 
 - Earn Points: ```Delete a node```
-- End Game: ```If board['graph']['gold_node'] == board['graph']['root_node']```
+- End Game: ```If board['graph']['gold_node'] == board['graph']['root_node']```. Board is deleted when the game ends.
 
 ## API Overview
 List the available API calls.
