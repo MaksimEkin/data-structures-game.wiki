@@ -202,7 +202,7 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 Returns a game board. See **Response** for **Start Game**. The returned board will have the new card for the player who played a card. Updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. 
 
 #### Example Call
-Note that ```%20``` added for URL encoding of the space character. 
+Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by ```turn``` field.
 ```
 https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
