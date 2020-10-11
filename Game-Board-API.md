@@ -54,7 +54,7 @@ Content-Type: application/json
 Vary: Accept
 
 {
-    "game_id": <str:game_id>
+    "game_id": "f3ec8628-0b6e-11eb-a40f-fa794f32c380"
 }
 ```
 
