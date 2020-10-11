@@ -1,4 +1,4 @@
-== Game Board Database documentation == 
+== Database documentation == 
 The database is MongoDB, which is implemented in the cloud of an AWS server in Virginia.
 To access the admin page, Pandamic uses MongoDB's Atlas interface. 
 
