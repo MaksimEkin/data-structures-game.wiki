@@ -70,6 +70,7 @@ Vary: Accept
 ```
 
 #### Example Call
+Start an ```Easy``` game with two player IDS ```Maksim,Nick``` that will use an ```AVL``` data structure. 
 ```
 https://data-structures-game.herokuapp.com/game_board/api/start_game/Easy/Maksim,Nick/AVL
 ```
