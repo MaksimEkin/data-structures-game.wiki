@@ -1,4 +1,3 @@
-# Game Board API Usage
 Game Board API allows creation and interaction with boards for The Data Structures Game.
 
 - Base Link: https://data-structures-game.herokuapp.com
