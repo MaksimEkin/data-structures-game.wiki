@@ -51,9 +51,9 @@ GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_struc
 
 |          Name         	|  Type  	|                                                Description                                               	|
 |:---------------------:	|:------:	|:--------------------------------------------------------------------------------------------------------:	|
-| ```difficulty```      	| string 	| Difficulty level of the game. Options are Easy, Medium, or Hard.                                         	|
+| ```difficulty```      	| string 	| Difficulty level of the game. See [game config](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/config.py) for options.                                         	|
 | ```player_ids```      	| string 	| Player IDs that will be playing the game. Use comma (,) to separate each player if more than one player. 	|
-| ```data_structures``` 	| string 	| What data structure should the game use. Use comma (,) to separate each data structure if more than one. 	|
+| ```data_structures``` 	| string 	| What data structure should the game use. Use comma (,) to separate each data structure if more than one. See [game config](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/config.py) for options. 	|
 
 
 #### Response
