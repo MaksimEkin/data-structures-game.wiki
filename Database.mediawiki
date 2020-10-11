@@ -93,7 +93,7 @@ and ''game_id'' is of the form:
 ```python
 "60afce36-085a-11eb-b6ab-acde48001122"
 ```
-===== 1.3 Read A Board =====  
+===== 1.3 Read A Game =====  
 * read_game(''game_id'': str)
 ** Returns ''board'': Active_game_Document
 Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
