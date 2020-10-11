@@ -154,6 +154,7 @@ Vary: Accept
 ```
 
 #### Example Call
+Get the game board for the game ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
 ```
 https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
@@ -214,7 +215,7 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 Returns a game board. See **Response** for **Start Game**. The returned board will have a new card for the player who played a card. The game board will have the updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
 
 #### Example Call
-Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by ```turn``` field.
+Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
 ```
 https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
