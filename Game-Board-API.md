@@ -11,7 +11,7 @@ Use **Base Link** for the api calls. For example, append ```https://data-structu
 
 ## API Overview
 List the available API calls.
-```
+```curl
 GET /game_board/api
 ```
 
