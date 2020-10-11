@@ -165,12 +165,12 @@ Returns a game board. See **Response** for **Start Game**. The returned JSON boa
 #### POST Adjacency List
 POST the resulting adjacency list of the player's attempted balance tree.
 
-**Example Post Data:** 
+- **Example Post Data:** 
 ```
 {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
 ```
 
-**Example Python Code:**
+- **Example Python Code:**
 ```python
 import requests
 import json
