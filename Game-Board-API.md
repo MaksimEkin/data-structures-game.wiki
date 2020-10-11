@@ -7,7 +7,7 @@ Use **Base Link** for the api calls. For example, append ```https://data-structu
 
 **Info:**
 - See [game config](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50) for the actions (cards) that give points.  
-- Game ends when ```board['graph']['gold_node'] == board['graph']['root_node']```, i.e. when the golden node is at the root (for tree). For other data structures it will be different (if the board is the variable obtained from the API call for the game board state). **Board is deleted when the game ends** but the final sate of the game board is returned before its gets deleted. 
+- Game ends when ```board['graph']['gold_node'] == board['graph']['root_node']```, i.e. when the golden node is at the root (for tree). For other data structures, it will be different (if the board is the variable obtained from the API call for the game board state). **Board is deleted when the game ends** but the final sate of the game board is returned before it gets deleted. 
 
 ## API Overview
 List the available API calls.
@@ -148,7 +148,7 @@ https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11
 ```
 
 ## Balance the Tree
-If the board is currently using the AVL tree as the data structure, and the tree is not balanced this API call can be used to balance it. This call accepts a ```POST``` request for ```adjacency_list``` of balance attempt. If the balance attempt is not correct points are deducted from the player. Resulting game board will increment ```turn``` to the next player.  
+If the board is currently using the AVL tree as the data structure, and the tree is not balanced this API call can be used to balance it. This call accepts a ```POST``` request for ```adjacency_list``` of balance attempt. If the balance attempt is not correct points are deducted from the player. The resulting game board will increment ```turn``` to the next player.  
 
 ```
 POST /game_board/api/rebalance/<str:game_id>
