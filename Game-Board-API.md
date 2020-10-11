@@ -176,11 +176,12 @@ POST the resulting adjacency list of the player's attempted balance tree.
 import requests
 import json
 
-url = 'https://data-structures-game.herokuapp.com/game_board/api/rebalance/f3ec8628-0b6e-11eb-a40f-fa794f32c380'
-player_attempt = {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
+game_id = 'f3ec8628-0b6e-11eb-a40f-fa794f32c380'
+url = 'https://data-structures-game.herokuapp.com/game_board/api/rebalance/' + game_id
+balance_attempt = {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
 
 headers = {'content-type': 'application/json'}
-r=requests.post(url, data=json.dumps(player_attempt), headers=headers)
+game_board = requests.post(url, data=json.dumps(balance_attempt), headers=headers)
 ```
 
 ## Play a Card
