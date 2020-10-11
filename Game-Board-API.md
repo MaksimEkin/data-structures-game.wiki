@@ -57,7 +57,7 @@ GET /game_board/api/start_game/<str:difficulty>/<str:player_ids>/<str:data_struc
 
 
 #### Response
-Returns string ```game_id```, ID of the game that is a unique identifier. 
+Returns string ```game_id```, ID of the game that is a **unique identifier**. ```game_id``` in the below response is an example ID. It will be different for each game. 
 ```html
 HTTP 200 OK
 Allow: OPTIONS, GET
