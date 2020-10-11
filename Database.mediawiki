@@ -100,7 +100,7 @@ and board is the same as in 1.1 Create
 ===== 1.4 Delete A Game =====  
 * remove_game(game_id: str)
 ** Returns success: Boolean
-Where game_id is the same as in [[#12_Update_A_Game |1.2 Update]]
+Where game_id is the same as in [[Database#12_Update_A_Game |1.2 Update]]
 ----
 ==== 2. Home Page ==== 
 
