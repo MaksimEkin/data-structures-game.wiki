@@ -73,4 +73,5 @@ And the corresponding node points:
 node_points {'node2': 3, 'node6': 28, 'node5': 31, 'node1': 14, 'node3': 94, 'node0': 81, 'node4': 35}
 ```
 
+#### Breaking it down
 A tree broken down into an adjacency_list and node_points can be easily recreated. First, start with the adjacency list. Due to the preorder traversal of the serialization, the first node in the adjacency_list will be the root of the tree. It's left and right children are given in the corresponding list. If two children are given, the first child will ALWAYS be the left child and the second one will ALWAYS be the right child. The adjacency_list can be unwound in a preorder traversal. A special case can arise when a parent node only has one child. It is not immediately obvious whether this is a right or left child. In this case, a search of node_points can be done to establish the relationship. For example, node5 has a child node6. Looking at node_points, node5 has a value of 31 and node6 has a value of 28. Thus it can be reasoned that node6 is the left child of node5.
