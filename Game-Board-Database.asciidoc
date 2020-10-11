@@ -2,7 +2,9 @@ Game Board Database documentation.
 
 
 **Database Functions**
+
 1. Game Board:
+
 * +create_game(board:dict)+
  Returns game_id : str
 
