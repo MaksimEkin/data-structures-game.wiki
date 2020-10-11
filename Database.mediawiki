@@ -109,6 +109,10 @@ Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Upd
 ===== 2.1 Player Rankings =====  
 *get_rankings()
 **Returns ''ranking_list'': Homepage_Document
+Where ''ranking_list'' is of the form:
+```python
+""
+```
 ----
 ==== 3. User Profile ==== 
 ===== 3.1 Create A User =====  
