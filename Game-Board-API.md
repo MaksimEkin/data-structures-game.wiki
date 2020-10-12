@@ -173,7 +173,7 @@ POST /game_board/api/rebalance/<str:game_id>
 
 
 #### Response
-Returns a game board. See **Response** for **Start Game**. The returned JSON board will have a balanced tree. Points are deducted from the player if the player whose turn is defined by the ```turn``` field in-game board JSON balances the tree incorrectly. 
+Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned JSON board will have a balanced tree. Points are deducted from the player if the player whose turn is defined by the ```turn``` field in-game board JSON balances the tree incorrectly. 
 
 #### POST Adjacency List
 POST the resulting adjacency list of the player's attempted balance tree.
@@ -212,7 +212,7 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 | ```game_id``` | string | ID of the game board.                    
 
 #### Response
-Returns a game board. See **Response** for **Start Game**. The returned board will have a new card as replacement to the played card for the player who performed the action. The game board will have the updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
+Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned board will have a new card as a replacement to the played card for the player who performed the action. The game board will have the updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
 
 #### Example Call
 Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
