@@ -10,8 +10,8 @@ Use **Base Link** for the api calls. For example, append ```https://data-structu
 | Type         |  Start Game      |
 |--------------|------------------|
 | User         | 1 per minute     |
-| Subscription (not available) | 1,000 per minute |
 | Anonymous    | 10 per hour  |
+| Subscription (not available) | 1,000 per minute |
 
 
 **Supplementary Gameplay Information:**
