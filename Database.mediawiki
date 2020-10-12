@@ -103,6 +103,14 @@ and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create 
 * remove_game(''game_id'': str)
 ** Returns ''success'': Boolean
 Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]].
+
+===== 1.5 List All Game IDs =====  
+* list_games()
+** Returns ''game_ids'': list
+Where ''game_ids'' is of the form:
+```python
+""
+```
 ----
 ==== 2. Home Page ==== 
 
