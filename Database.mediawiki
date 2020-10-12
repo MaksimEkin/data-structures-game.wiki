@@ -109,10 +109,10 @@ Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Upd
 ** Returns ''game_ids'': pymongo.cursor.Cursor (Just a list)
 Where ''game_ids'' is of the form:
 ```python
-all_ids = list_games()
-print(all_ids)                -->    <pymongo.cursor.Cursor object at 0x0000014CB906B088>
-print(all_ids[0])             -->    {'game_id': '31fbcdf6-0cb0-11eb-a28b-c666c3809616'}
-print(all_ids[0]["game_id"])  -->    31fbcdf6-0cb0-11eb-a28b-c666c3809616
+game_ids= list_games()
+print(game_ids)                -->    <pymongo.cursor.Cursor object at 0x0000014CB906B088>
+print(game_ids[0])             -->    {'game_id': '31fbcdf6-0cb0-11eb-a28b-c666c3809616'}
+print(game_ids[0]["game_id"])  -->    31fbcdf6-0cb0-11eb-a28b-c666c3809616
 ```
 ----
 ==== 2. Home Page ==== 
