@@ -11,8 +11,8 @@ Use **Base Link** for the api calls. For example, append ```https://data-structu
 **API Call Limits:**
 | Type         |  Start Game      |
 |--------------|------------------|
-| User         | 1 per minute     |
-| Anonymous    | 10 per hour  |
+| User         | 10,000 per minute     |
+| Anonymous    | 1000 per hour  |
 
 
 **Supplementary Gameplay Information:**
