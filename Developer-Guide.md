@@ -1,4 +1,4 @@
-## Getting Started
+## Getting Started / Installation
 1. Install Anaconda ([Reference](https://docs.anaconda.com/anaconda/install/))
 2. Create a minimal-empty Python environment:
 - ```conda create --name dsg python=3.8.5```
@@ -30,3 +30,28 @@ When the development of the new feature is completed a merge request to develop 
 If you include a new environment variable during development, please remember to include it on Heroku, and note it on the development team's Google Drive for other project members to use. Note that some values on Heroku for these variables will be different than your local machine. For instance, in Heroku ```DEBUG_VALUE=False``` while on local it is ```True```. Environment variables allow us to not have sensitive information out on GitHub such as secret keys. Also, it allows us to set variables that depend on the system the project is running on, such as the ```DEBUG_VALUE``` we have discussed.
 
 #### Adding a new Data structure
+
+
+## General
+- [Python version](https://github.com/MaksimEkin/data-structures-game/blob/develop/runtime.txt)
+- [Heroku resources](https://github.com/MaksimEkin/data-structures-game/blob/develop/Procfile)
+- [Python dependencies](https://github.com/MaksimEkin/data-structures-game/blob/develop/requirements.txt)
+- [React dependencies](https://github.com/MaksimEkin/data-structures-game/blob/develop/package.json)
+
+
+## Game Board
+In The Data Structures Game a **game board** defines the state of a game. The game also provides a public [API](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API) for generating and manipulating game board instances.
+
+#### Game Board Rules
+- Game ends when the ```golden node``` is at the ```root``` or ```extracted```.
+- [General Game Rules](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/rules.py#L4)
+- [AVL Rules](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/rules.py#L17)
+
+#### Game Board Settings
+- [Difficulty levels](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L4)
+- [Number of cards per player](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L5)
+- [Cards given the data structure](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L11)
+- [Possible card points given the game difficulty](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L20)
+- [Height of the tree given the game difficulty](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L30)
+- [Amount of points lost for invalid action given the game difficulty](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L40)
+- [Actions (cards) types that gains point to the player](https://github.com/MaksimEkin/data-structures-game/blob/c8368f07f73bef322ef507c4bfbc039c2954712a/game_board/config.py#L50)
