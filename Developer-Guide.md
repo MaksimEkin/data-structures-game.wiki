@@ -12,6 +12,8 @@
 - ```pip install -r requirements.txt```
 7. Install the NodeJS libraries used by React
 - ```npm install```
+8. Run from the root directory of the project
+- ```python manage.py runserver``` and visit ```http://127.0.0.1:8000```
 
 
 ## Adding new Features
