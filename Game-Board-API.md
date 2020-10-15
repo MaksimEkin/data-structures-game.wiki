@@ -197,7 +197,7 @@ POST /game_board/api/rebalance/<str:game_id>
 Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned JSON board will have a balanced tree. Points are deducted from the player if the player whose turn is defined by the ```turn``` field in-game board JSON balances the tree incorrectly. 
 
 #### POST Adjacency List
-POST the resulting adjacency list of the player's attempted balance tree.
+POST the resulting adjacency list of the player's attempted balance tree. **This POST request expects ```content-type``` to be ```application/json```.**
 
 - **Example Post Data:** 
 ```python
