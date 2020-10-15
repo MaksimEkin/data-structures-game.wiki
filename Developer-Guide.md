@@ -34,7 +34,17 @@ If you include a new environment variable during development, please remember to
 #### Adding a new Data structure
 
 
-## General
+## Third Party Dependency Documentation
+#### Front-end
+- [React-Digraph](https://github.com/uber/react-digraph)
+
+#### Middle-ware
+- [Django-Rest-Framework](https://www.django-rest-framework.org)
+
+#### Back-end
+- [Atlas MongoDB](https://docs.mongodb.com/drivers/python/)
+
+## Quick Links
 - [Python version](https://github.com/MaksimEkin/data-structures-game/blob/develop/runtime.txt)
 - [Heroku resources](https://github.com/MaksimEkin/data-structures-game/blob/develop/Procfile)
 - [Python dependencies](https://github.com/MaksimEkin/data-structures-game/blob/develop/requirements.txt)
