@@ -153,6 +153,27 @@ Vary: Accept
 }
 ```
 
+| Name                       |  Type  | Description                                                                                                       |
+|----------------------------|:------:|-------------------------------------------------------------------------------------------------------------------|
+| ```game_id```              | string | Unique identifier of the the board                                                                                |
+| ```graph```                |  dict  | Current state of the data structure                                                                               |
+| ```graph.adjacency_list``` |  dict  | Adjacency list defining the nodes and edges of the data structure                                                 |
+| ```graph.node_points```    |  dict  | Each node is a key and each value is the node's point value                                                       |
+| ```graph.gold_node```      | string | Defines which node is the golden node                                                                             |
+| ```graph.root_node```      | string | Defines which node is root node currently                                                                         |
+| ```graph.balanced```       |  bool  | Flag to indicate if the data structure is balanced                                                                |
+| ```player_ids```           |  list  | List of unique player IDs that are in the board                                                                   |
+| ```player_names```         |  list  | List of user names corresponding to each player ID **to be implemented**                                          |
+| ```player_points```        |  dict  | Each key is a player ID, and each value is player's current total gained point                                    |
+| ```turn```                 | string | Defines whose turn is it to play the game                                                                         |
+| ```cards```                |  dict  | Each key is a player ID, and its value is a list of cards that player currently have                              |
+| ```difficulty```           | string | Difficulty level of the game                                                                                      |
+| ```num_players```          |   int  | Number of players in the game                                                                                     |
+| ```online```               |  bool  | Flag to indicate if it is an online multiplayer game or offline game                                              |
+| ```curr_data_structure```  | string | What data structure is being played currently                                                                     |
+| ```time_created```         | string | Time the game board was created                                                                                   |
+| ```end_game```             |  bool  | Flag to indicate if the game ended. If the game ended, it will not be able to retrieved from the database anymore |
+
 #### Example Call
 Get the game board for the game ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
 ```
