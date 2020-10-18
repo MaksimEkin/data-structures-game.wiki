@@ -1,5 +1,5 @@
 
-== ''' Frontend documentation '''== 
+== Frontend documentation == 
 The frontend framework is React. https://reactjs.org/docs/getting-started.html
 
 === ''' React Components '''=== 
