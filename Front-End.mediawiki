@@ -1,5 +1,11 @@
 == Frontend powered by React == 
 Documentation: https://reactjs.org/docs/getting-started.html
+Steps to start frontend react app:
+npm install to install dependencies that have not been installed and runs npm run build automatically
+npm run build if npm install is not needed
+npm run start to start local host
+Save file for changes to appear on local host
+
 
 Front End Project Structure
 Public/Src/App.js is the file that index.html opens to start web page.
