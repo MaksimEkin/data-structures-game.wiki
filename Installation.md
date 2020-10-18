@@ -26,7 +26,7 @@ Cross-origins calls are blocked due to a header that is in place to protect agai
 - ```npm run build```
 10. Run from the root directory of the project:
 - ```python manage.py runserver``` and visit ```http://127.0.0.1:8000```
-11. If you recieve security warnings resulting from Mimetype or cross-origin, run with below instead:
+11. If you receive security warnings resulting from Mimetype or cross-origin, run with below instead:
 - ```python manage.py --insecure runserver``` and visit ```http://127.0.0.1:8000```
 
 ## Developer Test Suites
