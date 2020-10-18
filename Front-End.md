@@ -9,7 +9,7 @@ Public/Src/App.js is the file that index.html opens to start web page.
 -Routes to /game_board and opens GameBoard component and displays non 
 
 
-== Frontend documentation == 
+== ''' Frontend documentation '''== 
 The frontend framework is React. https://reactjs.org/docs/getting-started.html
 
 === ''' React Components '''=== 
