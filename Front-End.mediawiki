@@ -20,4 +20,4 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 
 ==== 4. Modal Components ====  
 
-===== 4.1 GameInfo.js
+ 4.1 GameInfo.js
