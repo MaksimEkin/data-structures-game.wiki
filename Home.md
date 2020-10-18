@@ -8,3 +8,4 @@ The Data Structures Game is a competitive online game. The goal of this game is 
 - **[Game Board API](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API)**
 - **[Database](https://github.com/MaksimEkin/data-structures-game/wiki/Database)**
 - **[AVL](https://github.com/MaksimEkin/data-structures-game/wiki/Data-Structure:-AVL)**
+- **[Front End](https://github.com/MaksimEkin/data-structures-game/wiki/Front-End)**
