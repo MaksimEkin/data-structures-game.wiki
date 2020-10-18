@@ -1,4 +1,4 @@
-Frontend powered by React
+##Frontend powered by React
 Documentation: https://reactjs.org/docs/getting-started.html
 Steps to start frontend react app:
 *npm install to install dependencies that have not been installed and runs npm run build automatically
