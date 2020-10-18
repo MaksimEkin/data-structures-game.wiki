@@ -14,7 +14,7 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 === ''' React Components '''=== 
 ----
 ==== 1. App.js ==== 
-==== 2. Home.js Component =====  
+==== 2. Home.js Component ====  
 
 ==== 3. GameBoard.js Component =====  
 
