@@ -14,6 +14,7 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 === ''' React Components '''=== 
 ----
 ==== 1. App.js ==== 
+Routes to /home and opens Home component which displays the modal component to enter game info
 ==== 2. Home.js Component ====  
 
 ==== 3. GameBoard.js Component ====  
