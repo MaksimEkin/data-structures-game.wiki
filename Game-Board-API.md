@@ -1,6 +1,6 @@
 Game Board API allows creation and interaction with boards for The Data Structures Game. The game board in The Data Structures Game defines the state of a game. 
 
-- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/game_board/api). **Can be tested with ```python manage.py test game_board.api.tests_api``` from the root directory of the project**
+- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/master/game_board/api). **Can be tested with ```python manage.py test game_board.api.tests_api``` from the root directory of the project**
 - Base Link: https://data-structures-game.herokuapp.com
 - Game Board API Link: https://data-structures-game.herokuapp.com/game_board/api
 
