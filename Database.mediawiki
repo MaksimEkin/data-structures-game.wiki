@@ -161,6 +161,60 @@ and ''user_name'' is of the form:
 *remove_user(''user_id'': str)
 **Returns ''success'': Boolean
 Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]].
+
+===== 3.6 List All Users =====  
+*list_users()
+**cursor: to iterate user ids and names
+
+
+===== 3.7 Update A Specific User's Game =====  
+*update_user_game(user_id : str, user_game_id: str, game_data: dict)
+**Returns dictionary: original user game
+
+
+===== 3.8 Read A Specific User's Game =====  
+*find_user_game(user_id : str, user_game_id: str)
+**Returns ''success'': Boolean
+
+
+===== 3.9 List A Specific User's Games =====  
+*remove_user(''user_id'': str)
+**dictionary: original user game
+
+
+===== 3.10 Delete A User's Game =====  
+*delete_user_game(user_id : str, user_game_id: str)
+**Returns 1: int
+
+
+===== 3.11 Update A User's Game =====  
+*delete_user_game_graph(user_id : str, user_game_id: str)
+**Returns 1: int
+
+
+===== 3.12 Read A User's Game Graph =====  
+*find_user_game_graph(user_id : str, user_game_id: str)
+**Returns dictionary: original user game
+
+
+===== 3.13 Delete A User's Game Graph =====  
+*delete_user_game_graph(user_id : str, user_game_id: str)
+**Returns ''success'': Boolean
+Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]].
+
+
+===== 3.14 Sare A User's Game Graph ===== 
+*share_user_game(user_id : str, user_game_id: str)
+**Returns dictionary: original user game
+
+
+ 
+===== 3.15 Sare A User's Game =====
+*share_user_game(user_id : str, user_game_id: str)
+**Returns dictionary: original user game
+
+
+  
 ----
 
 === ''' Authentication '''=== 
