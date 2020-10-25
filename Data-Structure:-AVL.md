@@ -1,4 +1,4 @@
-The Game Board API works hand in hand with data structures in the backend. The first of these to be implemented is the AVL tree.  See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/game_board/avl).
+The Game Board API works hand in hand with data structures in the backend. The first of these to be implemented is the AVL tree.  See code [here](https://github.com/MaksimEkin/data-structures-game/tree/master/game_board/avl).
 
 ## AVL Overview
 
@@ -14,7 +14,7 @@ This function will return the state of a randomly generated AVL tree. It require
 ```python
 avlAction(command, state, debug=False):
 ```
-This function allows an action to be taken on the tree. The command argument is the desired action while the state argument is a previously generated tree state. Please see the [AVL cards](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/config.py) for currently supported actions.
+This function allows an action to be taken on the tree. The command argument is the desired action while the state argument is a previously generated tree state. Please see the [AVL cards](https://github.com/MaksimEkin/data-structures-game/blob/master/game_board/config.py) for currently supported actions.
 
 #### Rebalance the AVL tree
 ```python
