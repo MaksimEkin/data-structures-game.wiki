@@ -28,3 +28,9 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 *Called in Home Component to construct values needed to pass between modal and GameBoard to customize games
 *using the user inputs in the modal via cookies.
 
+=== ''' Front-end Integration Testing '''=== 
+----
+Integration testing for the front-end is done via [Cypress](https://www.cypress.io/). 
+Cypress is included as a dependency in package.json.
+To run Cyprus tests: 
+Running `npx cypress open ` in terminal will open up a Cyprus GUI that displays the tests and allows developers to select the tests to run. Click on the desired tests and Cypress will open up a browser to run them in.
