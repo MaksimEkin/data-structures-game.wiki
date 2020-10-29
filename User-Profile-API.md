@@ -1,1 +1,165 @@
-#
+User Profile API allows authentication of users and interaction with their accounts such as game board saving, sharing, and loading.
+
+- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/profile_page/api). **Can be tested with ```python manage.py test profile_page.api.tests_api``` from the root directory of the project.
+- Base Link: https://data-structures-game.herokuapp.com
+- User Profile API Link: https://data-structures-game.herokuapp.com/profile_page/api
+
+Use **Base Link** for the api calls. For example, append https://data-structures-game.herokuapp.com with /profile_page/api. Parameters are enclosed with <type:name> in this documentation. For example ```user_id``` parameter is represented as ```<str: user_id>```.
+
+**API Call Limits:** No API call limits are present in the User Profile API.
+
+
+## API Overview
+List the available API calls.
+```python
+GET /profile_page/api
+```
+
+#### Response
+```html
+HTTP 200 OK
+Allow: OPTIONS, GET
+Content-Type: application/json
+Vary: Accept
+
+{
+    "Create a new user": "/register",
+    "Log-in": "/login",
+    "Log-out": "/logout",
+    "Get all profile": "/profile",
+    "Save Game Board": "/save_board",
+    "Delete Game Board": "/delete_board",
+    "Share": "/share",
+    "Saved Game Boards": "/saved_boards/<str:user_id>/<str:token>",
+    "Load Game Board": "/load_board"
+}
+```
+
+
+## Profile
+Returns the user's all profile information.
+```python
+GET /profile_page/api/profile
+```
+
+**Yet to be implemented.**
+
+## Register
+Create a new user account.
+```python
+POST /profile_page/api/register
+```
+
+#### ```POST``` Parameters
+| Name            | Type   | Description                                                                       |
+|-----------------|--------|-----------------------------------------------------------------------------------|
+| ```user_name``` | string | User's unique identifier. Same as ```user_id```. Usernames must not already exist. |
+| ```password1``` | string | User's password.                                                                  |
+| ```password2``` | string | Verifies user's password. Must match ```password1```.                             |
+| ```email```     | string | User's e-mail. E-mail must not already exist.                                     |
+
+#### Response
+Upon successful registration, the response will include the authentication ```token``` of the user for the current session.
+
+```json
+{
+    "status": "success",
+    "token": "d7fc6f3a-1a2f-11eb-a4ed-acde48001122"
+}
+```
+
+#### Status Code
+| Code      | Reason                                                   |
+|-----------|----------------------------------------------------------|
+| ```200``` | Registration was successful.                             |
+| ```400``` | Missing POST request fields or passwords does not match. |
+| ```500``` | Existing e-mail or existing username.                    |
+
+
+
+## Log-in
+Creates a new session cookie for the user.
+```python
+POST /profile_page/api/login
+```
+
+#### ```POST``` Parameters
+| Name           | Type   | Description                                        |
+|----------------|--------|----------------------------------------------------|
+| ```user_id```  | string | User's unique identifier. Same as ```user_name```. |
+| ```password``` | string | User's password.                                   |
+
+
+#### Response
+Upon successful login, the response will include the authentication ```token``` of the user for the current session.
+
+```json
+{
+    "status": "success",
+    "token": "d7fc6f3a-1a2f-11eb-a4ed-acde48001122"
+}
+```
+
+#### Status Code
+
+| Code      | Reason                                        |
+|-----------|-----------------------------------------------|
+| ```200``` | Log-in was successful.                        |
+| ```400``` | Missing POST request fields.                  |
+| ```401``` | Unauthorized. Wrong username and/or password. |
+| ```500``` | Failed to authenticate.                       |
+
+
+## Log-out
+Removes the session cookie of the user.
+```python
+POST /profile_page/api/logout
+```
+
+#### ```POST``` Parameters
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```token```   | string | User's session authentication token.               |
+
+
+#### Response
+Upon successful log-out user's token will be removed.
+
+```json
+{
+    "status": "success"
+}
+```
+
+#### Status Code
+
+| Code      | Reason                                        |
+|-----------|-----------------------------------------------|
+| ```200``` | Log-out was successful.                        |
+| ```400``` | Missing POST request fields.                  |
+| ```401``` | Unauthorized. Wrong username and/or token. |
+| ```500``` | Failed to authenticate.                       |
+
+
+## Save Board
+Saves the active game board to the user's profile.
+```python
+POST /profile_page/api/save_board
+```
+
+#### ```POST``` Parameters
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```game_id``` | string | Unique identifier of the active game board.        |
+| ```token```   | string | User's session authentication token.               |
+
+#### Response
+Upon a successful save requests, a copy of the active game board will be saved to user's profile.
+
+```json
+{
+    "status": "success"
+}
+```
