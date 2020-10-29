@@ -156,10 +156,84 @@ POST /profile_page/api/save_board
 | ```token```   | string | User's session authentication token.               |
 
 #### Response
-Upon a successful save requests, a copy of the active game board will be saved to user's profile.
+Upon successful save requests, a copy of the active game board will be saved to user's profile.
 
 ```json
 {
     "status": "success"
 }
 ```
+
+#### Status Code
+
+| Code      | Reason                                                                                            |
+|-----------|---------------------------------------------------------------------------------------------------|
+| ```200``` | Game board saved succesfully.                                                                     |
+| ```400``` | Missing POST request fields.                                                                      |
+| ```401``` | Unauthorized. Wrong username and/or token.                                                        |
+| ```500``` | Failed to save the game. The game does not exist in the active game boards, or was already saved. |
+
+
+## Delete Board
+Saves the active game board to the user's profile.
+```python
+POST /profile_page/api/delete_board
+```
+
+#### ```POST``` Parameters
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```game_id``` | string | Unique identifier of the saved game board.         |
+| ```token```   | string | User's session authentication token.               |
+
+
+#### Response
+Upon successful delete requests, the saved game board will be removed from the user's profile.
+
+```json
+{
+    "status": "success"
+}
+```
+
+
+#### Status Code
+| Code      | Reason                                                          |
+|-----------|-----------------------------------------------------------------|
+| ```200``` | Game board deleted successfully.                                   |
+| ```400``` | Missing POST request fields.                                    |
+| ```401``` | Unauthorized. Wrong username and/or token.                      |
+| ```500``` | Failed to delete the game. The game does not exist in the user's profile. |
+
+
+## Share Board
+Shares the saved game board with another user.
+```python
+POST /profile_page/api/share
+```
+
+#### ```POST``` Parameters
+| Name                 | Type   | Description                                                                                      |
+|----------------------|--------|--------------------------------------------------------------------------------------------------|
+| ```source_user_id``` | string | User's unique identifier. Same as ```user_name```. This is the user who is initiating the share. |
+| ```dest_user_id```   | string | User who is receiving the game.                                                                  |
+| ```game_id```        | string | Unique identifier of the saved game board.                                                       |
+| ```token```          | string | Source user's session authentication token.                                                      |
+
+#### Response
+Upon successful share requests, the saved game board of the source users will be copied to the destination user's profile.
+
+```json
+{
+    "status": "success"
+}
+```
+
+#### Status Code
+| Code      | Reason                                                                                                                        |
+|-----------|-------------------------------------------------------------------------------------------------------------------------------|
+| ```200``` | Game board shared succesfully.                                                                                                |
+| ```400``` | Missing POST request fields.                                                                                                  |
+| ```401``` | Unauthorized. Wrong username and/or token of source user.                                                                     |
+| ```500``` | Failed to share the game. Game does not exist in source user's profile or the destination user is not accepting game sharing. |
