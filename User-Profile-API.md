@@ -1,6 +1,6 @@
 User Profile API allows authentication of users and interaction with their accounts such as game board saving, sharing, and loading.
 
-- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/profile_page/api). **Can be tested with ```python manage.py test profile_page.api.tests_api``` from the root directory of the project.
+- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/profile_page/api). **Can be tested with ```python manage.py test profile_page.api.tests_api``` from the root directory of the project.**
 - Base Link: https://data-structures-game.herokuapp.com
 - User Profile API Link: https://data-structures-game.herokuapp.com/profile_page/api
 
@@ -277,3 +277,31 @@ GET /profile_page/api/saved_boards/<str:user_id>/<str:token>
 | ```200``` 	| Saved game board list returned successfully.        	|
 | ```400``` 	| Missing POST request fields.                       	|
 | ```401``` 	| Unauthorized. Wrong username and/or token of the user. 	|
+
+
+
+## Load Board
+Loads the saved game back into the active games. After the game board loaded back into the active games, the front-end can continue interacting with the board using the [Game Board API](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API). Note that active game boards won't accept duplicate games; therefore, the saved game it is being loaded should not already be active.
+```python
+POST /profile_page/api/load_board
+```
+
+#### ```POST``` Parameters
+
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```game_id``` | string | Unique identifier of the saved game board.         |
+| ```token```   | string | User's session authentication token.               |
+
+#### Response
+Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2).
+
+
+#### Status Code
+| Code      	| Reason                                             	|
+|-----------	|----------------------------------------------------	|
+| ```200``` 	| Loaded the game board succesfully.                 	|
+| ```400``` 	| Missing POST request fields.                       	|
+| ```401``` 	| Unauthorized. Wrong username and/or token of user. 	|
+| ```500``` 	| Game board already exist in active games.          	|
