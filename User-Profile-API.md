@@ -237,3 +237,43 @@ Upon successful share requests, the saved game board of the source users will be
 | ```400``` | Missing POST request fields.                                                                                                  |
 | ```401``` | Unauthorized. Wrong username and/or token of source user.                                                                     |
 | ```500``` | Failed to share the game. Game does not exist in source user's profile or the destination user is not accepting game sharing. |
+
+
+## Saved Boards
+Returns information for the user's saved boards.
+```python
+GET /profile_page/api/saved_boards/<str:user_id>/<str:token>
+```
+
+#### ```GET``` Parameters
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```token```   | string | User's session authentication token.               |
+
+
+#### Response
+```json
+{
+    "saved_games": [
+        {
+            "game_id": "49647664-1a34-11eb-a4ed-acde48001122",
+            "difficulty": "Hard",
+            "curr_data_structure": "AVL"
+        },
+        {
+            "game_id": "74ba586a-1a34-11eb-a4ed-acde48001122",
+            "difficulty": "Easy",
+            "curr_data_structure": "AVL"
+        }
+    ]
+}
+```
+
+#### Status Code
+
+| Code      	| Reason                                             	|
+|-----------	|----------------------------------------------------	|
+| ```200``` 	| Saved game board list returned successfully.        	|
+| ```400``` 	| Missing POST request fields.                       	|
+| ```401``` 	| Unauthorized. Wrong username and/or token of the user. 	|
