@@ -34,7 +34,7 @@ Vary: Accept
     "Load Game Board": "/load_board"
 }
 ```
-
+<br>
 
 ## Profile
 Returns the user's all profile information.
@@ -44,7 +44,6 @@ GET /profile_page/api/profile
 
 **Yet to be implemented.**
 
-<br>
 <br>
 
 ## Register
