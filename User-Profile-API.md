@@ -8,6 +8,8 @@ Use **Base Link** for the api calls. For example, append https://data-structures
 
 **API Call Limits:** No API call limits are present in the User Profile API.
 
+<br>
+<br>
 
 ## API Overview
 List the available API calls.
@@ -35,6 +37,7 @@ Vary: Accept
 }
 ```
 <br>
+<br>
 
 ## Profile
 Returns the user's all profile information.
@@ -44,6 +47,7 @@ GET /profile_page/api/profile
 
 **Yet to be implemented.**
 
+<br>
 <br>
 
 ## Register
@@ -77,7 +81,8 @@ Upon successful registration, the response will include the authentication ```to
 | ```400``` | Missing POST request fields or passwords does not match. |
 | ```500``` | Existing e-mail or existing username.                    |
 
-
+<br>
+<br>
 
 ## Log-in
 Creates a new session cookie for the user.
@@ -111,6 +116,8 @@ Upon successful login, the response will include the authentication ```token``` 
 | ```401``` | Unauthorized. Wrong username and/or password. |
 | ```500``` | Failed to authenticate.                       |
 
+<br>
+<br>
 
 ## Log-out
 Removes the session cookie of the user.
@@ -143,6 +150,8 @@ Upon successful log-out user's token will be removed.
 | ```401``` | Unauthorized. Wrong username and/or token. |
 | ```500``` | Failed to authenticate.                       |
 
+<br>
+<br>
 
 ## Save Board
 Saves the active game board to the user's profile.
@@ -175,6 +184,8 @@ Upon successful save requests, a copy of the active game board will be saved to 
 | ```401``` | Unauthorized. Wrong username and/or token.                                                        |
 | ```500``` | Failed to save the game. The game does not exist in the active game boards, or was already saved. |
 
+<br>
+<br>
 
 ## Delete Board
 Saves the active game board to the user's profile.
@@ -208,6 +219,8 @@ Upon successful delete requests, the saved game board will be removed from the u
 | ```401``` | Unauthorized. Wrong username and/or token.                      |
 | ```500``` | Failed to delete the game. The game does not exist in the user's profile. |
 
+<br>
+<br>
 
 ## Share Board
 Shares the saved game board with another user.
@@ -240,6 +253,8 @@ Upon successful share requests, the saved game board of the source users will be
 | ```401``` | Unauthorized. Wrong username and/or token of source user.                                                                     |
 | ```500``` | Failed to share the game. Game does not exist in source user's profile or the destination user is not accepting game sharing. |
 
+<br>
+<br>
 
 ## Saved Boards
 Returns information for the user's saved boards.
@@ -280,7 +295,8 @@ GET /profile_page/api/saved_boards/<str:user_id>/<str:token>
 | ```400``` 	| Missing POST request fields.                       	|
 | ```401``` 	| Unauthorized. Wrong username and/or token of the user. 	|
 
-
+<br>
+<br>
 
 ## Load Board
 Loads the saved game back into the active games. After the game board loaded back into the active games, the front-end can continue interacting with the board using the [Game Board API](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API). Note that active game boards won't accept duplicate games; therefore, the saved game it is being loaded should not already be active.
