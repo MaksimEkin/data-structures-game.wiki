@@ -44,6 +44,9 @@ GET /profile_page/api/profile
 
 **Yet to be implemented.**
 
+<br>
+<br>
+
 ## Register
 Create a new user account.
 ```python
