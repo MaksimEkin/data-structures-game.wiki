@@ -1,6 +1,6 @@
 User Profile API allows authentication of users and interaction with their accounts such as game board saving, sharing, and loading.
 
-- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/develop/profile_page/api). **Can be tested with ```python manage.py test profile_page.api.tests_api``` from the root directory of the project.**
+- See code [here](https://github.com/MaksimEkin/data-structures-game/tree/master/profile_page/api). **Can be tested with ```python manage.py test profile_page.api.tests_api``` from the root directory of the project.**
 - Base Link: https://data-structures-game.herokuapp.com
 - User Profile API Link: https://data-structures-game.herokuapp.com/profile_page/api
 
