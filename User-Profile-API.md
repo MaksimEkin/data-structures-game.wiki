@@ -148,10 +148,47 @@ Upon successful log-out user's token will be removed.
 | ```200``` | Log-out was successful.                        |
 | ```400``` | Missing POST request fields.                  |
 | ```401``` | Unauthorized. Wrong username and/or token. |
-| ```500``` | Failed to authenticate.                       |
+| ```500``` | Failed to log-out.                       |
 
 <br>
 <br>
+
+
+## Delete
+Removes the user account.
+```python
+POST /profile_page/api/delete
+```
+
+#### ```POST``` Parameters
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```token```   | string | User's session authentication token.               |
+
+
+#### Response
+Upon a successful delete request, the user's account will be removed from the database.
+
+```json
+{
+    "status": "success"
+}
+```
+
+#### Status Code
+
+| Code      | Reason                                        |
+|-----------|-----------------------------------------------|
+| ```200``` | Account removal was successful.               |
+| ```400``` | Missing POST request fields.                  |
+| ```401``` | Unauthorized. Wrong username and/or token.    |
+| ```500``` | Failed to remove user.                       |
+
+<br>
+<br>
+
+
 
 ## Save Board
 Saves the active game board to the user's profile.
