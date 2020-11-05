@@ -122,7 +122,9 @@ print(game_ids[0]["game_id"])  -->    31fbcdf6-0cb0-11eb-a28b-c666c3809616
 **Returns ''ranking_list'': Homepage_Document
 Where ''ranking_list'' is of the form:
 ```python
-""
+ranking_list = get_rankings()
+print(ranking_list)                -->    <pymongo.cursor.Cursor object at 0x0000014CB906B088>
+print(ranking_list[0])             -->    {'user_id': '5f7d1b1rrrd8fd2b816c48c148b', 'points': 98274}
 ```
 ----
 ==== 3. User Profile ==== 
