@@ -80,24 +80,22 @@ Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Upd
 
 and ''user'' is of the same form as in [[Database#31_Create_A_User |3.1 Create A User]].
 ===== 3.4 Read A User's Name =====  
-********************Depricated********************
 *read_user_name(''user_id'':str)
 **Returns ''user_name'': str
-Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]],
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
 and ''user_name'' is of the form:
 ```python
-""
+"Ryan"
 ```
 ===== 3.5 Delete A User =====  
 *remove_user(''user_id'': str)
 **Returns ''success'': Boolean
-Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]].
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]].
 
 ===== 3.6 List All Users =====  
 *list_users()
 **cursor: to iterate user ids and names
-
 
 
 ===== 3.7 Update A Specific User's Game =====  
