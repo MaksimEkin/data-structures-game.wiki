@@ -104,59 +104,53 @@ print(user_cursor [0])             -->    {'user_id': 'Really_cool_id', 'user_na
 ```
 
 ===== 3.7 Update A Specific User's Game =====  
-*update_user_game(user_id : str, user_game_id: str, game_data: dict)
-**Returns boolean: True on success
+*update_user_game(user_id : str, user_game_id: str, board: dict)
+**Returns Boolean: True on success
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
 
+''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
 
+and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
 
 ===== 3.8 Read A Specific User's Game =====  
 *find_user_game(user_id : str, user_game_id: str)
-**Returns ''success'': Boolean
+**Returns Boolean: True on success
 
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
 
+and ''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
 ===== 3.9 List A Specific User's Games =====  
 *remove_user(''user_id'': str)
-**dictionary: original user game
+**Returns ''board'': dictionary: original user game
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-
+and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
 
 ===== 3.10 Delete A User's Game =====  
 *delete_user_game(user_id : str, user_game_id: str)
-**Returns 1: int
+**Returns Boolean: True on success
 
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
+and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
 ===== 3.11 Update A User's Game =====  
 *delete_user_game_graph(user_id : str, user_game_id: str)
-**Returns 1: int
+**Returns Boolean: True on success
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
+and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
-
-===== 3.12 Read A User's Game Graph =====  
-*find_user_game_graph(user_id : str, user_game_id: str)
-**Returns dictionary: original user game
-
-
-
-===== 3.13 Delete A User's Game Graph =====  
-*delete_user_game_graph(user_id : str, user_game_id: str)
-**Returns ''success'': Boolean
-
-
-
-===== 3.14 Share A User's Game Graph ===== 
+===== 3.12 Share A User's Game =====
 *share_user_game(user_id : str, user_game_id: str)
-**Returns dictionary: original user game
+**Returns on success: ''board'': dictionary: original user game or on fail: Boolean: False
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
+''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]],
 
+and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
  
-===== 3.15 Share A User's Game =====
-*share_user_game(user_id : str, user_game_id: str)
-**Returns dictionary: original user game
-
-
-  
 ----
 
 === ''' Authentication '''=== 
