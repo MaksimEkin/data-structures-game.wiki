@@ -11,34 +11,34 @@ To access the admin page, Pandamic uses MongoDB's Atlas interface. https://www.m
 ***Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
 
 ***and ''board'' is of the form:
-***```python
-***board = {"game_id": "60afce36-085a-11eb-b6ab-acde48001122","graph": {"nodes": "node4(node2(node3)(node1))(node6(node5))","node_points": {"node1": 1,"node2": 2,"node3": 3,"node4": 4,"node5": 5,"node6": 6},"gold_node": "node5","balanced": True},"player_ids": ["id2","id3","id4","id5"],"player_names": ["naomi","kulsoom","nick","ryan"],"player_points": {"id2": 2,"id3": 2,"id4": 3,"id5": 10},"turn": "id2","cards": {"id2": ["card1","card2","card3"],"id3": ["card1","card2","card3"],"id4":["card1","card2","card3"],"id5": ["card1","card2","card3"]},"gold_node": False,"difficulty": "Medium","num_players": 4,"online": True,"curr_data_structure": "AVL","selected_data_structures": ["AVL","Stack"],"timed_game": False,"seconds_until_next_ds": 60,"time_created": "07/10/2020 00:05:47","end_game": False}
-***```
+```python
+board = {"game_id": "60afce36-085a-11eb-b6ab-acde48001122","graph": {"nodes": "node4(node2(node3)(node1))(node6(node5))","node_points": {"node1": 1,"node2": 2,"node3": 3,"node4": 4,"node5": 5,"node6": 6},"gold_node": "node5","balanced": True},"player_ids": ["id2","id3","id4","id5"],"player_names": ["naomi","kulsoom","nick","ryan"],"player_points": {"id2": 2,"id3": 2,"id4": 3,"id5": 10},"turn": "id2","cards": {"id2": ["card1","card2","card3"],"id3": ["card1","card2","card3"],"id4":["card1","card2","card3"],"id5": ["card1","card2","card3"]},"gold_node": False,"difficulty": "Medium","num_players": 4,"online": True,"curr_data_structure": "AVL","selected_data_structures": ["AVL","Stack"],"timed_game": False,"seconds_until_next_ds": 60,"time_created": "07/10/2020 00:05:47","end_game": False}
+```
 
 ===== 1.2 Update A Game =====  
 * update_game(''game_id'' : str, board:dict)
 ** Returns ''success'': Boolean
-Where ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]], 
+***Where ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]], 
 
-and ''game_id'' is of the form:
+***and ''game_id'' is of the form:
 ```python
 "60afce36-085a-11eb-b6ab-acde48001122"
 ```
 ===== 1.3 Read A Game =====  
 * read_game(''game_id'': str)
 ** Returns ''board'': Active_game_Document
-Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
+***Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
 
-and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
+***and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
 ===== 1.4 Delete A Game =====  
 * remove_game(''game_id'': str)
 ** Returns ''success'': Boolean
-Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]].
+***Where ''game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
 ===== 1.5 List All Game IDs =====  
 * list_games()
 ** Returns ''game_ids'': pymongo.cursor.Cursor (Just a list)
-Where ''game_ids'' is of the form:
+***Where ''game_ids'' is of the form:
 ```python
 game_ids= list_games()
 print(game_ids)                -->    <pymongo.cursor.Cursor object at 0x0000014CB906B088>
@@ -51,7 +51,7 @@ print(game_ids[0]["game_id"])  -->    31fbcdf6-0cb0-11eb-a28b-c666c3809616
 ===== 2.1 Player Rankings =====  
 *get_rankings()
 **Returns ''ranking_list'': Homepage_Document_cursor
-Where ''ranking_list'' is of the form:
+***Where ''ranking_list'' is of the form:
 ```python
 ranking_list = get_rankings()
 print(ranking_list)                -->    <pymongo.cursor.Cursor object at 0x0000014CB906B088>
@@ -62,41 +62,41 @@ print(ranking_list[0])             -->    {'user_id': '5f7d1b1rrrd8fd2b816c48c14
 ===== 3.1 Create A User =====  
 *create_user(''user'':dict)
 **Returns boolean, True on success
-Where ''user'' is of the form:
+***Where ''user'' is of the form:
 ```python
 user = {"sharing": True, "auth_token":"second auth!","user_id":"Really_cool_id","badges":[31,24,83],"current_story_level":9,"email":"ryanb777@umbc.edu","friends":["Kulsoom2","Nick2","Maksim2","Naomi2"],"user_name":"ryan2","password_hash":"well,hello there","points":98274,"rank":"diamond","save_games":[{'game_id': 'not the same as the other user\'s game', 'graph': {'nodes': 'DID IT WRETITREE ???5))'}, 'player_ids': ['id2', 'id3', 'id4', 'id5'], 'player_names': ['naomi', 'kulsoom', 'nick', 'ryan'], 'player_points': {'id2': 2, 'id3': 2, 'id4': 3, 'id5': 10}, 'turn': 'id2', 'cards': {'id2': ['card1', 'card2', 'card3'], 'id3': ['card1', 'card2', 'card3'], 'id4': ['card1', 'card2', 'card3'], 'id5': ['card1', 'card2', 'card3']}, 'gold_node': False, 'difficulty': 'Medium', 'num_players': 4, 'online': True, 'curr_data_structure': 'AVL', 'selected_data_structures': ['AVL', 'Stack'], 'timed_game': False, 'seconds_until_next_ds': 60, 'time_created': '07/10/2020 00:05:47', 'end_game': False}]}
 ```
 ===== 3.2 Update A User =====  
 *update_user(''user_id'' : str, user:dict) 
 **Returns Boolean: True on success
-Where ''user_id''  is of the form:
+***Where ''user_id''  is of the form:
 ```python
 user_id = "Really_cool_id"
 ```
 ===== 3.3 Read A User's Information=====  
 *read_user_all(''user_id'': str)
 **Returns ''user'': User_Document
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-and ''user'' is of the same form as in [[Database#31_Create_A_User |3.1 Create A User]].
+***and ''user'' is of the same form as in [[Database#31_Create_A_User |3.1 Create A User]].
 ===== 3.4 Read A User's Name =====  
 *read_user_name(''user_id'':str)
 **Returns ''user_name'': str
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-and ''user_name'' is of the form:
+***and ''user_name'' is of the form:
 ```python
 "Ryan"
 ```
 ===== 3.5 Delete A User =====  
 *remove_user(''user_id'': str)
 **Returns Boolean: True on Success
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]].
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]].
 
 ===== 3.6 List All Users =====  
 *list_users()
 **user_cursor: User_profile_cursor: to iterate user ids and names
-Where ''user_cursor'' is of the form:
+***Where ''user_cursor'' is of the form:
 ```python
 user_cursor = list_users()
 print(user_cursor)                -->   <pymongo.cursor.Cursor object at 0x000001F369731BB0>
@@ -106,48 +106,48 @@ print(user_cursor [0])             -->    {'user_id': 'Really_cool_id', 'user_na
 ===== 3.7 Update A Specific User's Game =====  
 *update_user_game(user_id : str, user_game_id: str, board: dict)
 **Returns Boolean: True on success
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
 
-''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
-and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
+***''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
+***and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
 
 ===== 3.8 Read A Specific User's Game =====  
 *find_user_game(user_id : str, user_game_id: str)
 **Returns Boolean: True on success
 
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
 
-and ''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]].
+***and ''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
 ===== 3.9 List A Specific User's Games =====  
 *remove_user(''user_id'': str)
 **Returns ''board'': dictionary: original user game
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
+***and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
 
 ===== 3.10 Delete A User's Game =====  
 *delete_user_game(user_id : str, user_game_id: str)
 **Returns Boolean: True on success
 
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]].
+***and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
 ===== 3.11 Update A User's Game =====  
 *delete_user_game_graph(user_id : str, user_game_id: str)
 **Returns Boolean: True on success
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]].
+***and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]].
 
 ===== 3.12 Share A User's Game =====
 *share_user_game(user_id : str, user_game_id: str)
 **Returns on success: ''board'': dictionary: original user game or on fail: Boolean: False
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
+***Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]],
-and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
+***''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]],
+***and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
  
 ----
 
