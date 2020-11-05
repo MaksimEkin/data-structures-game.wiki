@@ -130,7 +130,10 @@ print(ranking_list[0])             -->    {'user_id': '5f7d1b1rrrd8fd2b816c48c14
 ==== 3. User Profile ==== 
 ===== 3.1 Create A User =====  
 *create_user(''user'':dict)
-**Returns boolean, ```python True ``` on success
+**Returns boolean, 
+```python 
+True
+``` on success
 where ''id'' is of the form:
 
 
