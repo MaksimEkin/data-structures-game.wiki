@@ -109,7 +109,6 @@ print(user_cursor [0])             -->    {'user_id': 'Really_cool_id', 'user_na
 Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]], 
 
 ''user_game_id'' is of the same form as in [[Database#12_Update_A_Game |1.2 Update A Game]],
-
 and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
 
 ===== 3.8 Read A Specific User's Game =====  
@@ -148,7 +147,6 @@ and ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_
 Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
 ''user_game_id'' is of the same form as ''game_id'' in [[Database#12_Update_A_Game |1.2 Update A Game]],
-
 and ''board'' is of the same form as in [[Database#11_Create_A_Game |1.1 Create A Game]].
  
 ----
