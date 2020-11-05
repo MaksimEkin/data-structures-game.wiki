@@ -76,9 +76,9 @@ user_id = "Really_cool_id"
 ===== 3.3 Read A User's Information=====  
 *read_user_all(''user_id'': str)
 **Returns ''user'': User_Document
-Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.1 Create A User]],
+Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]],
 
-and ''user'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]].
+and ''user'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]].
 ===== 3.4 Read A User's Name =====  
 *read_user_name(''user_id'':str)
 **Returns ''user_name'': str
