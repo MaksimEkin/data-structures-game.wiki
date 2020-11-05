@@ -80,11 +80,7 @@ Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Upd
 
 and ''user'' is of the same form as in [[Database#31_Create_A_User |3.1 Create A User]].
 ===== 3.4 Read A User's Name =====  
-<pre style="color: red">
-Text is '''preformatted''' 
-with a style and 
-''markups'' '''''cannot''''' be done
-</pre>
+#### Depricated
 *read_user_name(''user_id'':str)
 **Returns ''user_name'': str
 Where ''user_id'' is of the same form as in [[Database#32_Create_A_User |3.1 Create A User]],
