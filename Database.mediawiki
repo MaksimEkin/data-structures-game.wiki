@@ -50,7 +50,7 @@ print(game_ids[0]["game_id"])  -->    31fbcdf6-0cb0-11eb-a28b-c666c3809616
 
 ===== 2.1 Player Rankings =====  
 *get_rankings()
-**Returns ''ranking_list'': Homepage_Document
+**Returns ''ranking_list'': Homepage_Document_cursor
 Where ''ranking_list'' is of the form:
 ```python
 ranking_list = get_rankings()
@@ -68,7 +68,7 @@ user = {"sharing": True, "auth_token":"second auth!","user_id":"Really_cool_id",
 ```
 ===== 3.2 Update A User =====  
 *update_user(''user_id'' : str, user:dict) 
-**Returns ''success'': Boolean
+**Returns Boolean: True on success
 Where ''user_id''  is of the form:
 ```python
 user_id = "Really_cool_id"
@@ -90,17 +90,22 @@ and ''user_name'' is of the form:
 ```
 ===== 3.5 Delete A User =====  
 *remove_user(''user_id'': str)
-**Returns ''success'': Boolean
+**Returns Boolean: True on Success
 Where ''user_id'' is of the same form as in [[Database#32_Update_A_User |3.2 Update A User]].
 
 ===== 3.6 List All Users =====  
 *list_users()
-**cursor: to iterate user ids and names
-
+**user_cursor: User_profile_cursor: to iterate user ids and names
+Where ''user_cursor'' is of the form:
+```python
+user_cursor = list_users()
+print(user_cursor)                -->   <pymongo.cursor.Cursor object at 0x000001F369731BB0>
+print(user_cursor [0])             -->    {'user_id': 'Really_cool_id', 'user_name': 'ryan'}
+```
 
 ===== 3.7 Update A Specific User's Game =====  
 *update_user_game(user_id : str, user_game_id: str, game_data: dict)
-**Returns dictionary: original user game
+**Returns boolean: True on success
 
 
 
