@@ -73,6 +73,16 @@ Upon successful API call user's profile information is provided.
     }
 }
 ```
+| Name                      	| Type   	| Description                                                 	|
+|---------------------------	|--------	|-------------------------------------------------------------	|
+| ```user_name```           	| string 	| User's profile name.                                        	|
+| ```badges```              	| list   	| List of badges earned by the user.                          	|
+| ```current_story_level``` 	| string 	| User's story gameplay level.                               	|
+| ```friends```             	| list   	| List of user_id's that are added as a friend.                 |
+| ```points```              	| int    	| User's total career points.                                 	|
+| ```rank```                	| int    	| User's ranking among all players based on its ```points```. 	|
+| ```saved_games```         	| list   	| List of saved games.                                        	|
+
 
 #### Status Code
 | Code      | Reason                                        |
