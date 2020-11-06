@@ -40,12 +40,46 @@ Vary: Accept
 <br>
 
 ## Profile
-Returns the user's all profile information.
+Returns user's all the profile information.
 ```python
-GET /profile_page/api/profile
+POST /profile_page/api/profile
 ```
 
-**Yet to be implemented.**
+#### ```POST``` Parameters
+| Name          | Type   | Description                                        |
+|---------------|--------|----------------------------------------------------|
+| ```user_id``` | string | User's unique identifier. Same as ```user_name```. |
+| ```token```   | string | User's session authentication token.               |
+
+#### Response
+Upon successful API call user's profile information is provided.
+
+```json
+{
+    "user_profile": {
+        "user_name": "sample_user",
+        "badges": [],
+        "current_story_level": 1,
+        "friends": [],
+        "points": 0,
+        "rank": "Baby Panda",
+        "saved_games": [
+            {
+                "game_id": "7742a1cc-1fe9-11eb-b8a7-acde48001122",
+                "difficulty": "Hard",
+                "curr_data_structure": "AVL"
+            }
+        ]
+    }
+}
+```
+
+#### Status Code
+| Code      | Reason                                        |
+|-----------|-----------------------------------------------|
+| ```200``` | Profile information request was successful.   |
+| ```400``` | Missing POST request fields.                  |
+| ```401``` | Unauthorized. Wrong username and/or password. |
 
 <br>
 <br>
