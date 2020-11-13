@@ -14,6 +14,7 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 ==== 1. App.js ==== 
 *Routes to /home and opens Home component 
 *Routes to /game_board and opens GameBoard component
+
 ==== 2. Home.js Component ====  
 *Component opened from App.js and routed to /home page
 *Includes GameInfo modal which uses cookies to open customized GameBoard component in /game_board
@@ -23,8 +24,14 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 *Routes to /game_board and opens GameBoard component and displays non customized game
 *Includes React Digraph import and functions for CRUD operations on nodes, edges, etc.
 *Card play display and card play functions.
-==== 4. Modal Components ====  
- 4.1 GameInfo.js
+
+=== 4. Profile.js Component ===
+*Component opened from App.js and routed to /profile_page page
+*Includes login/logout functionality
+*Note: users' plaintext passwords are hashed before being sent as parameters to API
+
+==== 5. Modal Components ====  
+ 5.1 GameInfo.js
 *Called in Home Component to construct values needed to pass between modal and GameBoard to customize games
 *using the user inputs in the modal via cookies.
 
