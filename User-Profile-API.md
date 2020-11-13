@@ -3,7 +3,7 @@ User Profile API allows authentication of users and interaction with their accou
 - See code [here](https://github.com/MaksimEkin/data-structures-game/tree/master/profile_page/api). **Can be tested with ```python manage.py test profile_page.api.tests_api``` from the root directory of the project.**
 - Base Link: https://data-structures-game.herokuapp.com
 - User Profile API Link: https://data-structures-game.herokuapp.com/profile_page/api
-- **All of the API calls are in ```form-data``` format.**
+- **All of the ```POST``` API calls are in ```form-data``` format.**
 
 Use **Base Link** for the api calls. For example, append https://data-structures-game.herokuapp.com with /profile_page/api. Parameters are enclosed with <type:name> in this documentation. For example ```user_id``` parameter is represented as ```<str: user_id>```.
 
