@@ -25,7 +25,7 @@ The frontend framework is React. https://reactjs.org/docs/getting-started.html
 *Includes React Digraph import and functions for CRUD operations on nodes, edges, etc.
 *Card play display and card play functions.
 
-=== 4. Profile.js Component ===
+==== 4. Profile.js Component ====
 *Component opened from App.js and routed to /profile_page page
 *Includes login/logout functionality
 *Note: users' plaintext passwords are hashed before being sent as parameters to API
