@@ -216,6 +216,28 @@ balance_attempt = {'adjacency_list':{'node2':['node0'],'node0':['node5','node3']
 headers = {'content-type': 'application/json'}
 game_board = requests.post(url, data=json.dumps(balance_attempt), headers=headers)
 ```
+## Let AI Choose a Card
+Let an AI choose a valid card to perform on the data structure. The card will be picked on the part of the player whose turn to play is defined by ```turn``` field in the game board JSON.
+
+```python
+GET /game_board/api/ai_pick/<str:game_id>
+```
+
+#### Parameters
+
+
+|      Name     |  Type  |                                                                                      Description                                                                                      |
+|:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| ```game_id``` | string | ID of the game board.                                      
+
+#### Response
+Returns a string that contains a valid move for the current data structure. The AI does not play the card on the behalf of the user, it simply chooses a card to play. 
+
+#### Example Call
+The player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380``` is a BOT and we want them to choose the card.
+```
+https://data-structures-game.herokuapp.com/game_board/api/ai_pick/f3ec8628-0b6e-11eb-a40f-fa794f32c380
+```
 
 ## Play a Card
 Perform an action on the current data structure. Action is performed by the player whose turn is to play defined by ```turn``` field in the game board JSON.
@@ -239,27 +261,4 @@ Returns a game board. See [Response for Start Game](https://github.com/MaksimEki
 Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
 ```
 https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
-```
-
-## Let AI Choose and Play a Card
-Let an AI choose and perform an action on the current data structure. The action will be taken on the part of the player whose turn to play defined by ```turn``` field in the game board JSON.
-
-```python
-GET /game_board/api/ai_action/<str:game_id>
-```
-
-#### Parameters
-
-
-|      Name     |  Type  |                                                                                      Description                                                                                      |
-|:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| ```game_id``` | string | ID of the game board.                                      
-
-#### Response
-Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned board will have a new card as a replacement for the card played by the AI (for the hand of user of which the AI took control of). The game board will have the updated tree with a valid action being undertaken by the AI. ```turn``` will be updated to the next player. If AVL is being played, the AI will not return an unbalanced tree state. 
-
-#### Example Call
-The player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380``` is a BOT and we want a move to be made on their part.
-```
-https://data-structures-game.herokuapp.com/game_board/api/ai_action/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
