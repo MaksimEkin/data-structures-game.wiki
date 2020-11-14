@@ -230,7 +230,7 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 |      Name     |  Type  |                                                                                      Description                                                                                      |
 |:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 |   ```card```  | string | Card (action) that is being played. The player who is playing now (```turn```) must have this card that is being played. In addition, if the data structure is AVL it has to be balanced. |
-| ```game_id``` | string | ID of the game board.                    
+| ```game_id``` | string | ID of the game board.                                      
 
 #### Response
 Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned board will have a new card as a replacement to the played card for the player who performed the action. The game board will have the updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
@@ -239,4 +239,27 @@ Returns a game board. See [Response for Start Game](https://github.com/MaksimEki
 Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
 ```
 https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
+```
+
+## Let AI Choose and Play a Card
+Let an AI choose and perform an action on the current data structure. The action will be taken on the part of the player whose turn to play defined by ```turn``` field in the game board JSON.
+
+```python
+GET /game_board/api/ai_action/<str:game_id>
+```
+
+#### Parameters
+
+
+|      Name     |  Type  |                                                                                      Description                                                                                      |
+|:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| ```game_id``` | string | ID of the game board.                                      
+
+#### Response
+Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned board will have a new card as a replacement for the card played by the AI (for the hand of user of which the AI took control of). The game board will have the updated tree with a valid action being undertaken by the AI. ```turn``` will be updated to the next player. If AVL is being played, the AI will not return an unbalanced tree state. 
+
+#### Example Call
+The player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380``` is a BOT and we want a move to be made on their part.
+```
+https://data-structures-game.herokuapp.com/game_board/api/ai_action/f3ec8628-0b6e-11eb-a40f-fa794f32c380
 ```
