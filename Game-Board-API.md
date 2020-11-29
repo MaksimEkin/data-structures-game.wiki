@@ -184,14 +184,15 @@ https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11
 If the board is currently using the AVL tree as the data structure, and the tree is not balanced this API call can be used to balance it. This call accepts a ```POST``` request for ```adjacency_list``` of balance attempt. If the balance attempt is not correct points are deducted from the player. The resulting game board will increment ```turn``` to the next player.  
 
 ```python
-POST /game_board/api/rebalance/<str:game_id>
+POST /game_board/api/rebalance/<str:game_id>/<str:user_id>/<str:token>
 ```
 
 #### Parameters
 |      Name     	|  Type  	|      Description      	|
 |:-------------:	|:------:	|:---------------------:	|
 | ```game_id``` 	| string 	| ID of the game board. 	|
-
+| ```user_id ``` 	| string 	| Username if user is authenticated, pass '-1' otherwise. 	|
+| ```token ``` 	| string 	| Authentication token if the user is authenticated, pass '-1' otherwise. 	|
 
 #### Response
 Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned JSON board will have a balanced tree. Points are deducted from the player if the player whose turn is defined by the ```turn``` field in-game board JSON balances the tree incorrectly. 
@@ -210,7 +211,7 @@ import requests
 import json
 
 game_id = 'f3ec8628-0b6e-11eb-a40f-fa794f32c380'
-url = 'https://data-structures-game.herokuapp.com/game_board/api/rebalance/' + game_id
+url = 'https://data-structures-game.herokuapp.com/game_board/api/rebalance/' + game_id + '/-1/-1'
 balance_attempt = {'adjacency_list':{'node2':['node0'],'node0':['node5','node3'],'node5':[],'node3':[]}}
 
 headers = {'content-type': 'application/json'}
@@ -243,7 +244,7 @@ https://data-structures-game.herokuapp.com/game_board/api/ai_pick/f3ec8628-0b6e-
 Perform an action on the current data structure. Action is performed by the player whose turn is to play defined by ```turn``` field in the game board JSON.
 
 ```python
-GET /game_board/api/action/<str:card>/<str:game_id>
+GET /game_board/api/action/<str:card>/<str:game_id>/<str:user_id>/<str:token>
 ```
 
 #### Parameters
@@ -252,7 +253,9 @@ GET /game_board/api/action/<str:card>/<str:game_id>
 |      Name     |  Type  |                                                                                      Description                                                                                      |
 |:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 |   ```card```  | string | Card (action) that is being played. The player who is playing now (```turn```) must have this card that is being played. In addition, if the data structure is AVL it has to be balanced. |
-| ```game_id``` | string | ID of the game board.                                      
+| ```game_id``` | string | ID of the game board.  
+| ```user_id ``` 	| string 	| Username if user is authenticated, pass '-1' otherwise. 	|
+| ```token ``` 	| string 	| Authentication token if the user is authenticated, pass '-1' otherwise. 	|                                    
 
 #### Response
 Returns a game board. See [Response for Start Game](https://github.com/MaksimEkin/data-structures-game/wiki/Game-Board-API#response-2). The returned board will have a new card as a replacement to the played card for the player who performed the action. The game board will have the updated tree with the action that is performed by ```card```. ```turn``` will be updated to the next player. If AVL is being played, the tree might become unbalanced after the action. 
@@ -260,5 +263,5 @@ Returns a game board. See [Response for Start Game](https://github.com/MaksimEki
 #### Example Call
 Note that ```%20``` added for URL encoding of the space character. The card being played is ```Insert 1``` by the player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
 ```
-https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380
+https://data-structures-game.herokuapp.com/game_board/api/action/Insert%201/f3ec8628-0b6e-11eb-a40f-fa794f32c380/-1/-1
 ```
