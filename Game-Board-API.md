@@ -35,8 +35,8 @@ Vary: Accept
 {
     "Start Game": "/start_game/<str:difficulty>/<str:player_ids>/<str:data_structures>",
     "Game Board": "/board/<str:id>",
-    "Re-balance Tree": "/rebalance/<str:game_id>",
-    "Action": "/action/<str:card>/<str:game_id>"
+    "Re-balance Tree": "/rebalance/<str:game_id>/<str:user_id>/<str:token>",
+    "Action": "/action/<str:card>/<str:game_id>/<str:user_id>/<str:token>"
 }
 ```
 
