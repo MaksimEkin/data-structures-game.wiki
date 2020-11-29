@@ -183,7 +183,7 @@ https://data-structures-game.herokuapp.com/game_board/api/board/f3ec8628-0b6e-11
 ## Balance the Tree
 If the board is currently using the AVL tree as the data structure, and the tree is not balanced this API call can be used to balance it. This call accepts a ```POST``` request for ```adjacency_list``` of balance attempt. If the balance attempt is not correct points are deducted from the player. The resulting game board will increment ```turn``` to the next player.  
 
-If the user is logged in, if logged in user has positive points, if the game ends its career points are incremented by the log of the earned points. If the authenticated user wins, these points are doubled. If the user is not authenticated for ```user_id``` and ```token``` pass ```-1```, ```'-1'```, or ```''```.
+**!!New:** If the user is logged in, if logged in user has positive points, and if the game ends user's career points are incremented by the log of the earned points. If the authenticated user wins, these points are doubled. If the user is not authenticated for ```user_id``` and ```token``` parameters pass one of the following: ```-1```, ```'-1'```, or ```''```.
 
 ```python
 POST /game_board/api/rebalance/<str:game_id>/<str:user_id>/<str:token>
@@ -222,7 +222,7 @@ game_board = requests.post(url, data=json.dumps(balance_attempt), headers=header
 ## Let AI Choose a Card
 Let an AI choose a valid card to perform on the data structure. The card will be picked on the part of the player whose turn to play is defined by ```turn``` field in the game board JSON.
 
-If the user is logged in, if logged in user has positive points, if the game ends its career points are incremented by the log of the earned points. If the authenticated user wins, these points are doubled. If the user is not authenticated for ```user_id``` and ```token``` pass ```-1```, ```'-1'```, or ```''```.
+**!!New:** If the user is logged in, if logged in user has positive points, and if the game ends user's career points are incremented by the log of the earned points. If the authenticated user wins, these points are doubled. If the user is not authenticated for ```user_id``` and ```token``` parameters pass one of the following: ```-1```, ```'-1'```, or ```''```.
 
 ```python
 GET /game_board/api/ai_pick/<str:game_id>/<str:user_id>/<str:token>
@@ -249,7 +249,7 @@ https://data-structures-game.herokuapp.com/game_board/api/ai_pick/f3ec8628-0b6e-
 ## Play a Card
 Perform an action on the current data structure. Action is performed by the player whose turn is to play defined by ```turn``` field in the game board JSON.
 
-If the user is logged in, if logged in user has positive points, if the game ends its career points are incremented by the log of the earned points. If the authenticated user wins, these points are doubled. If the user is not authenticated for ```user_id``` and ```token``` pass ```-1```, ```'-1'```, or ```''```.
+**!!New:** If the user is logged in, if logged in user has positive points, and if the game ends user's career points are incremented by the log of the earned points. If the authenticated user wins, these points are doubled. If the user is not authenticated for ```user_id``` and ```token``` parameters pass one of the following: ```-1```, ```'-1'```, or ```''```.
 
 ```python
 GET /game_board/api/action/<str:card>/<str:game_id>/<str:user_id>/<str:token>
