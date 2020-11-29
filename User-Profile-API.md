@@ -96,7 +96,7 @@ Upon successful API call user's profile information is provided.
 <br>
 
 ## Register
-Create a new user account.
+Create a new user account. Both passwords must match. Username should not start with ```bot```, and it should be greater than 3 characters.
 ```python
 POST /profile_page/api/register
 ```
