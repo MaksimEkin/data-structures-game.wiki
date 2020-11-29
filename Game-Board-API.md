@@ -221,7 +221,7 @@ game_board = requests.post(url, data=json.dumps(balance_attempt), headers=header
 Let an AI choose a valid card to perform on the data structure. The card will be picked on the part of the player whose turn to play is defined by ```turn``` field in the game board JSON.
 
 ```python
-GET /game_board/api/ai_pick/<str:game_id>
+GET /game_board/api/ai_pick/<str:game_id>/<str:user_id>/<str:token>
 ```
 
 #### Parameters
@@ -229,7 +229,9 @@ GET /game_board/api/ai_pick/<str:game_id>
 
 |      Name     |  Type  |                                                                                      Description                                                                                      |
 |:-------------:|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| ```game_id``` | string | ID of the game board.                                      
+| ```game_id``` | string | ID of the game board.         
+| ```user_id ``` 	| string 	| Username if user is authenticated, pass '-1' otherwise. 	|
+| ```token ``` 	| string 	| Authentication token if the user is authenticated, pass '-1' otherwise. 	|                             
 
 #### Response
 Returns a string that contains a valid move for the current data structure. The AI does not play the card on the behalf of the user, it simply chooses a card to play. 
@@ -237,7 +239,7 @@ Returns a string that contains a valid move for the current data structure. The 
 #### Example Call
 The player identified by the ```turn``` field on the game board ```f3ec8628-0b6e-11eb-a40f-fa794f32c380``` is a BOT and we want them to choose the card.
 ```
-https://data-structures-game.herokuapp.com/game_board/api/ai_pick/f3ec8628-0b6e-11eb-a40f-fa794f32c380
+https://data-structures-game.herokuapp.com/game_board/api/ai_pick/f3ec8628-0b6e-11eb-a40f-fa794f32c380/-1/-1
 ```
 
 ## Play a Card
