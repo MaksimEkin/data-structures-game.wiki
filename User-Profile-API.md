@@ -7,9 +7,15 @@ User Profile API allows authentication of users and interaction with their accou
 
 Use **Base Link** for the api calls. For example, append https://data-structures-game.herokuapp.com with /profile_page/api. Parameters are enclosed with <type:name> in this documentation. For example ```user_id``` parameter is represented as ```<str: user_id>```.
 
-**API Call Limits:** No API call limits are present in the User Profile API.
-
 <br>
+
+- **API Call Limits:** No API call limits are present in the User Profile API.
+
+- **If User Profile API calls fail for a reason, the response will be in the following format:**
+```python
+{'error': 'reason for error'}
+```
+
 <br>
 
 ## API Overview
