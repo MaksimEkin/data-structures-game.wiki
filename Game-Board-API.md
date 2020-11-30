@@ -149,7 +149,8 @@ Vary: Accept
     "online": false,
     "curr_data_structure": "AVL",
     "time_created": "11/10/2020 03:07:53",
-    "end_game": false
+    "end_game": false,
+    "profile_load": false
 }
 ```
 
@@ -173,6 +174,7 @@ Vary: Accept
 | ```curr_data_structure```  | string | What data structure is being played currently                                                                     |
 | ```time_created```         | string | Time the game board was created                                                                                   |
 | ```end_game```             |  bool  | Flag to indicate if the game ended. If the game ended, it will not be able to retrieve from the database anymore |
+| ```profile_load```             |  bool  | Flag to indicate if the is being loaded from the profile. If it is, then the point scores will not be added to career points when the user is authenticated. |
 
 #### Example Call
 Get the game board for the game ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
