@@ -123,7 +123,7 @@ Upon successful registration, the response will include the authentication ```to
 | Code      | Reason                                                   |
 |-----------|----------------------------------------------------------|
 | ```200``` | Registration was successful.                             |
-| ```400``` | Missing POST request fields or passwords does not match. |
+| ```400``` | Missing POST request fields, passwords do not match, password shorter than 5 characters, username shorter than 3 characters, or username starts with bot. |
 | ```500``` | Existing e-mail or existing username.                    |
 
 <br>
