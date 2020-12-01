@@ -174,7 +174,7 @@ Vary: Accept
 | ```curr_data_structure```  | string | What data structure is being played currently                                                                     |
 | ```time_created```         | string | Time the game board was created                                                                                   |
 | ```end_game```             |  bool  | Flag to indicate if the game ended. If the game ended, it will not be able to retrieve from the database anymore |
-| ```profile_load```             |  bool  | Flag to indicate if the is being loaded from the profile. If it is, then the point scores will not be added to career points when the user is authenticated. |
+| ```profile_load```             |  bool  | Flag to indicate if the gameboard is being loaded from the profile. If it is, then the point scores will not be added to career points when the user is authenticated. |
 
 #### Example Call
 Get the game board for the game ```f3ec8628-0b6e-11eb-a40f-fa794f32c380```.
