@@ -32,11 +32,29 @@ Cross-origins calls are blocked due to a header that is in place to protect agai
 ## Developer Test Suites
 
 - **Game Board API**
-    - Located at [game_board/api/tests_api.py](https://github.com/MaksimEkin/data-structures-game/tree/develop/game_board/api/tests_api.py)
+    - Located at [game_board/api/tests_api.py](https://github.com/MaksimEkin/data-structures-game/tree/master/game_board/api/tests_api.py)
     - Run from the root directory of the project with ```python manage.py test game_board.api.tests_api```
+- **Profile Page API**
+    - Located at [profile_page/api/tests_api.py](https://github.com/MaksimEkin/data-structures-game/tree/master/profile_page/api/tests_api.py)
+    - Run from the root directory of the project with ```python manage.py test profile_page.api.tests_api```
 - **Game Board Database**
-    - Located at [game_board/database/test_db.py](https://github.com/MaksimEkin/data-structures-game/tree/develop/game_board/database/test_db.py)
+    - Located at [game_board/database/test_db.py](https://github.com/MaksimEkin/data-structures-game/tree/master/game_board/database/test_db.py)
     - Run from the root directory of the project with ```python manage.py test game_board.database.test_db```
+- **User Profile Database**
+    - Located at [profile_page/database/test_db.py](https://github.com/MaksimEkin/data-structures-game/tree/master/profile_page/database/test_db.py)
+    - Run from the root directory of the project with ```python manage.py test profile_page.database.test_db```
+- **Home Page Database**
+    - Located at [home_page/database/test_db.py](https://github.com/MaksimEkin/data-structures-game/tree/master/home_page/database/test_db.py)
+    - Run from the root directory of the project with ```python manage.py test home_page.database.test_db```
 - **AVL Data Structure**
-    - Located at [game_board/avl/test_avl.py](https://github.com/MaksimEkin/data-structures-game/blob/develop/game_board/avl/test_avl.py)
+    - Located at [game_board/avl/test_avl.py](https://github.com/MaksimEkin/data-structures-game/blob/master/game_board/avl/test_avl.py)
     - Run from the root directory of the project with ```python manage.py test game_board.avl.test_avl```
+- **Front-End Cypress Testing**
+    - Located at [cypress/integration](https://github.com/MaksimEkin/data-structures-game/tree/master/cypress/integration)
+    - Run using Cypress, which can be started with ```npx cypress open```
+    - Once Cypress is running, select any tests that the Cypress-generated GUI displays to run them
+    
+- **Front-end Text Display Tests:**
+    - Note: Developed to be run on Safari. In Safari under the Develop menu Allow Remote Automation. Then change the remote url variable to local in GameBoard.js. Build the project with ```npm run build```, and run Django ```python manage.py runserver```. Tests can be run from ```src/Tests```.
+    - Test 1: ```python -m unittest test_player_display_text.py```
+    - Test 2: ```python -m unittest test_node_text.py```
